@@ -197,8 +197,6 @@ body :is(nav a,.nav button,.desk-object>span,.folder-item small){font-weight:600
 .cooking-pot picture,.cooking-pot picture img{display:block;width:100%;height:auto}
 .cooking-pot picture img{filter:drop-shadow(0 12px 10px rgba(79,73,92,.14))}
 .cooking-pot .pot-label{display:block;margin-top:-5px;color:#63736a;font-size:.78rem;font-weight:700;line-height:1.4}
-.pot-ribbon{position:absolute;z-index:2;left:74%;top:32%;width:34px;height:10px;border-radius:8px 2px 8px 2px;background:#e8b9cd;box-shadow:0 2px 4px rgba(104,75,91,.14);transform:rotate(29deg);pointer-events:none}
-.pot-ribbon::after{content:"";position:absolute;right:-8px;top:1px;width:13px;height:8px;background:#efd0dc;clip-path:polygon(0 0,100% 50%,0 100%)}
 .cooking-dialog{width:min(820px,calc(100vw - 28px));height:min(600px,88vh);max-height:88vh;padding:0;border:1px solid #d9e2d9;border-radius:21px;background:#f7f8f4;color:var(--ink);box-shadow:0 28px 85px rgba(45,58,48,.24);overflow:hidden}
 .cooking-dialog::backdrop{background:rgba(46,64,51,.34);backdrop-filter:blur(3px);animation:cooking-shade-in .38s ease both}
 .cooking-dialog[open]{animation:cooking-drawer-in .48s cubic-bezier(.2,.95,.25,1) both}

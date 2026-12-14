@@ -1,0 +1,52 @@
+/* Keep the small desktop controls together on narrow screens. */
+.desk-utility-pair { display: contents; }
+
+@media (max-width: 760px) {
+  .desk-surface { min-height: 850px; }
+  .desk-utility-pair {
+    position: absolute;
+    z-index: 3;
+    top: 680px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .desk-utility-pair > .cooking-pot,
+  .desk-utility-pair > .desk-earbuds {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: calc((100% - 16px) / 2);
+    max-width: 145px;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transform: none;
+  }
+  .desk-utility-pair .cooking-pot > img { width: 116px; max-width: 100%; height: auto; }
+  .desk-utility-pair .desk-earbuds img {
+    width: 130px;
+    max-width: 100%;
+    height: 116px;
+    object-fit: contain;
+  }
+  .desk-utility-pair > button::after {
+    margin-top: 3px;
+    font-size: .72rem;
+    color: #69796b;
+    white-space: nowrap;
+  }
+  .desk-utility-pair > .cooking-pot:hover,
+  .desk-utility-pair > .cooking-pot:focus-visible,
+  .desk-utility-pair > .desk-earbuds:hover,
+  .desk-utility-pair > .desk-earbuds:focus-visible {
+    transform: translateY(-7px);
+  }
+}
