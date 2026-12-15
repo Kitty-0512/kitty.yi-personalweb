@@ -132,21 +132,6 @@ camelPractice.innerHTML = `
 `;
 document.querySelector('#camel .camel-account-data')?.before(camelPractice);
 
-const camelResearch = document.createElement('details');
-camelResearch.className = 'camel-research-notes';
-camelResearch.innerHTML = `
-  <summary>企业 AI 主题研究与内容策划</summary>
-  <p class="camel-research-intro">整理 SEO、GTM 和 B 端销售相关资料，为企业 AI 内容选题找角度。</p>
-  <div class="camel-research-grid">
-    <article><b>01 / 小红书 SEO 与 GEO</b><small>《aria小红书 SEO与GEO实战解析》摘要</small><p>从用户搜索的问题出发找选题，查看三平台同类内容的受众与形式，并把核心词放进标题、正文和标签。</p></article>
-    <article><b>02 / GTM 视角</b><small>《菠萝蜜GTM实践访谈》文本</small><p>梳理客户问题、产品能力和具体场景之间的关系，帮助自己写出更贴近业务的内容。</p></article>
-    <article><b>03 / B 端客户旅程</b><small>《硫酸纸海外销售工程师工作分享》摘要</small><p>梳理从内容触达到咨询、需求确认和方案沟通的过程，用来观察私信里出现的真实问题。</p></article>
-    <article><b>04 / 效果指标</b><small>《小福老师海外营销岗位职业发展访谈》摘要</small><p>看内容表现时，分别记录播放、互动和咨询，关注用户是否进一步提出需求。</p></article>
-  </div>
-  <div class="camel-research-next"><b>下一步想验证</b><ol><li>同一关键词下，不同内容形式在搜索结果中的稳定性。</li><li>哪类企业 AI 用户问题更容易带来可交接咨询。</li><li>标题、封面和脚本分别调整后，观看与咨询数据如何变化。</li><li>固定问题清单后，GEO 回答能否正确提及企业能力及来源。</li></ol></div>
-`;
-document.querySelector('#camel .insight')?.before(camelResearch);
-
 const allEvidence = [];
 const sourcePrefix = './assets/evidence/';
 const viewer = document.createElement('dialog');
