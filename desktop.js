@@ -17,7 +17,7 @@ const previewPoints = {
   agent: ['自然语言问数', 'SQL 校验', '测试验证']
 };
 const previewImages = {
-  mayfly: './assets/folder-mint.png',
+  mayfly: './assets/folder-peach.png',
   camel: './assets/folder-mint.png',
   yuncai: './assets/folder-lavender.png',
   xhs: './assets/folder-white.png',
