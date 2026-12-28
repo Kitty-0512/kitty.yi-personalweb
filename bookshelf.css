@@ -7,7 +7,7 @@
   --gap: clamp(14px, 1.6vw, 18px);
   --item-h: calc(var(--img-h) + 42px);
   --group-left: 30%;
-  --group-top: 112px;
+  --group-top: 124px;
   --shelf-w: clamp(140px, 18vw, 205px);
   min-height: clamp(560px, 50vw, 640px);
 }
@@ -28,11 +28,11 @@
   position: absolute;
   z-index: 3;
   left: 6%;
-  top: 28px;
+  top: 20px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 15px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--hairline);
 }
 .desk-identity .girl-object {
@@ -61,8 +61,8 @@
 .desk-section-caption {
   position: absolute;
   z-index: 2;
-  left: var(--group-left);
-  top: calc(var(--group-top) - 28px);
+  left: 6%;
+  top: 96px;
   color: var(--muted-ink);
   font-size: .7rem;
   font-weight: 600;
@@ -107,32 +107,28 @@
 .bookshelf-object.is-tilting { transform: rotate(4deg) translateX(4px); }
 .desk-surface.is-shelf-open .bookshelf-object.is-tilting { transform: rotate(-4deg) translateX(-4px); }
 
-.bookshelf-hint,
 .bookshelf-collapse {
   position: absolute;
   z-index: 4;
   left: 6%;
   top: calc(190px + var(--shelf-w) + 26px);
-  color: var(--muted-ink);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  transition: opacity .24s ease, visibility .24s, transform .24s ease;
-}
-.bookshelf-collapse {
   padding: 6px 12px;
   border: 1px solid #d6d9d2;
   border-radius: 99px;
   background: rgba(250,249,246,.9);
+  color: var(--muted-ink);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .04em;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
   pointer-events: none;
+  transition: opacity .24s ease, visibility .24s, transform .24s ease;
 }
 .bookshelf-collapse:hover,
 .bookshelf-collapse:focus-visible { background: #e9eee7; color: #4f4a53; }
-.desk-surface.is-shelf-open .bookshelf-hint { opacity: 0; visibility: hidden; }
 .desk-surface.is-shelf-open .bookshelf-collapse {
   opacity: 1;
   visibility: visible;
@@ -224,71 +220,53 @@
   filter: drop-shadow(0 18px 15px rgba(39,42,39,.22));
 }
 
-/* 4. Decoration: one small corner cluster, clearly lighter than the cases. */
+/* 4. Decoration: keyboard hidden, the other four in one quiet right-bottom column. */
 .desk-surface .desk-utility-pair { display: contents; }
 .desk-surface .desk-utility-pair > button::after { content: none; }
+.keyboard-object { display: none !important; }
 .desk-decor {
-  --d: clamp(56px, 7vw, 88px);
-  --kb: clamp(110px, 12vw, 140px);
+  --d: clamp(52px, 5.6vw, 68px);
+  --decor-gap: 12px;
   position: absolute;
   z-index: 2;
-  right: 1%;
+  right: 6%;
   bottom: 18px;
-  width: calc(var(--d) * 3 + 18px);
-  height: calc(var(--d) * 2 + 52px);
+  width: var(--d);
+  height: calc(var(--d) * 4 + var(--decor-gap) * 3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   pointer-events: none;
 }
 .desk-decor > *,
 .desk-decor .desk-utility-pair > * { pointer-events: auto; }
 .desk-decor .desk-book,
 .desk-decor .donut-object,
-.desk-decor .keyboard-object,
 .desk-decor .desk-utility-pair > .cooking-pot,
 .desk-decor .desk-utility-pair > .desk-earbuds {
-  position: absolute;
-  top: auto;
-  left: auto;
+  position: static;
+  flex: none;
+  width: var(--d);
   transform: none;
   padding: 0;
 }
-.desk-decor .desk-book {
-  right: calc(var(--d) * 2 + 18px);
-  bottom: calc(var(--d) + 40px);
-  width: var(--d);
-}
-.desk-decor .desk-utility-pair > .desk-earbuds {
-  right: calc(var(--d) + 9px);
-  bottom: calc(var(--d) + 40px);
-  width: var(--d);
-}
-.desk-decor .donut-object {
-  right: 0;
-  bottom: calc(var(--d) + 40px);
-  width: var(--d);
-}
-.desk-decor .keyboard-object {
-  right: calc(var(--d) + 6px);
-  bottom: 0;
-  width: var(--kb);
-}
-.desk-decor .desk-utility-pair > .cooking-pot {
-  right: 0;
-  bottom: 0;
-  width: var(--d);
-}
+.desk-decor .desk-book { order: 1; }
+.desk-decor .desk-utility-pair > .desk-earbuds { order: 2; }
+.desk-decor .donut-object { order: 3; }
+.desk-decor .desk-utility-pair > .cooking-pot { order: 4; }
 .desk-decor img { display: block; width: 100%; height: auto; }
 .desk-decor .desk-utility-pair > .desk-earbuds img { height: auto; object-fit: contain; }
 .desk-decor .desk-book:hover,
 .desk-decor .donut-object:hover,
 .desk-decor .cooking-pot:hover,
-.desk-decor .desk-earbuds:hover,
-.desk-decor .keyboard-object:hover { transform: translateY(-4px); }
+.desk-decor .desk-earbuds:hover { transform: translateY(-4px); }
 .desk-decor .desk-utility-pair > .cooking-pot > img { width: 100%; }
 
 @media (min-width: 761px) and (max-width: 960px) {
   .desk-surface {
     --group-left: 30%;
-    --group-top: 104px;
+    --group-top: 116px;
     --col-w: clamp(86px, 11vw, 104px);
     --gap: clamp(12px, 1.5vw, 16px);
     --img-h: clamp(92px, 10.5vw, 104px);
@@ -310,10 +288,10 @@
     --group-left: max(var(--pad), calc((100% - 3 * var(--col-w) - 2 * var(--gap)) / 2));
     --group-top: 232px;
     --shelf-w: clamp(96px, 28vw, 126px);
-    min-height: 460px;
+    min-height: 470px;
     transition: min-height .3s cubic-bezier(.22,.85,.3,1);
   }
-  .desk-surface.is-shelf-open { min-height: 720px; }
+  .desk-surface.is-shelf-open { min-height: 740px; }
   .desk-surface::after {
     top: 260px;
     bottom: auto;
@@ -324,7 +302,7 @@
     background: linear-gradient(to right, transparent, var(--hairline) 16%, var(--hairline) 84%, transparent);
     transition: top .3s cubic-bezier(.22,.85,.3,1);
   }
-  .desk-surface.is-shelf-open::after { top: 552px; }
+  .desk-surface.is-shelf-open::after { top: 535px; }
   .desk-surface .folder-grid::after { content: none; }
   .desk-section-caption { display: none; }
   .desk-identity { left: 5%; top: 12px; gap: 10px; padding-bottom: 12px; }
@@ -334,35 +312,25 @@
 
   .bookshelf-object { left: var(--group-left); top: 84px; width: var(--shelf-w); }
   .bookshelf-label { font-size: .72rem; }
-  .bookshelf-hint,
   .bookshelf-collapse {
     left: calc(var(--group-left) + var(--shelf-w) + 20px);
+    top: 126px;
     font-size: .68rem;
   }
-  .bookshelf-hint { top: 132px; }
-  .bookshelf-collapse { top: 126px; }
 
   .desk-surface .folder-name { font-size: .76rem; }
   .desk-surface .folder-item small { font-size: .62rem; }
 
   .desk-decor {
-    --d: clamp(44px, 12vw, 54px);
-    --kb: clamp(96px, 28vw, 118px);
+    --d: 40px;
+    --decor-gap: 8px;
     right: 5%;
     bottom: 16px;
-    width: calc(var(--d) * 3 + 16px);
-    height: calc(var(--d) * 2 + 42px);
   }
-  .desk-decor .desk-book { right: calc(var(--d) * 2 + 14px); bottom: calc(var(--d) + 28px); }
-  .desk-decor .desk-utility-pair > .desk-earbuds { right: calc(var(--d) + 7px); bottom: calc(var(--d) + 28px); }
-  .desk-decor .donut-object { right: 0; bottom: calc(var(--d) + 28px); }
-  .desk-decor .keyboard-object { right: calc(var(--d) + 5px); bottom: 0; }
-  .desk-decor .desk-utility-pair > .cooking-pot { right: 0; bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bookshelf-object,
-  .bookshelf-hint,
   .bookshelf-collapse,
   .desk-surface .folder-grid > .folder-item,
   .desk-surface .folder-image,
