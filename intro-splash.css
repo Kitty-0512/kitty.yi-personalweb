@@ -1,4 +1,4 @@
-/* Quick lavender splash: avatar and name fade in, then straight to the desk. */
+/* Quick peach splash: avatar and name fade in, then straight to the desk. */
 body.intro-splash-playing { overflow: hidden; }
 
 .intro-splash {
@@ -9,7 +9,7 @@ body.intro-splash-playing { overflow: hidden; }
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 90% 80% at 50% 42%, #f5f1fb 0%, #ede7f7 56%, #e7e0f3 100%);
+    radial-gradient(ellipse 90% 80% at 50% 42%, #fff7ee 0%, #fdebd8 56%, #f8dec4 100%);
   opacity: 1;
   transition: opacity .5s ease;
   cursor: pointer;
@@ -47,7 +47,7 @@ body.intro-splash-playing { overflow: hidden; }
   line-height: 1;
   letter-spacing: .42em;
   padding-left: .42em;
-  color: #4f475e;
+  color: #5a4638;
 }
 
 @media (prefers-reduced-motion: reduce) {
