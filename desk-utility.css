@@ -51,32 +51,35 @@
   }
 }
 
-/* Desktop layout: reserve separate space for each folder and the resume book. */
+/* Desktop layout: give every folder and desk object its own clear space. */
 @media (min-width:761px) {
-  .desk-surface { min-height: 720px; }
+  .desk-surface { min-height: 780px; }
   .folder-grid > .folder-item { width: 18%; max-width: 205px; }
-  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 115px; }
-  .folder-grid > .folder-item:nth-child(2) { left: 26%; top: 165px; }
-  .folder-grid > .folder-item:nth-child(3) { left: 53%; top: 105px; }
-  .folder-grid > .folder-item:nth-child(4) { left: 25%; top: 435px; }
-  .folder-grid > .folder-item:nth-child(5) { left: 48%; top: 410px; }
-  .desk-book { left: 34%; top: 0; width: 120px; }
-  .donut-object { left: 5%; top: 440px; }
-  .keyboard-object { right: 0; top: 400px; width: 22%; max-width: 240px; }
+  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 112px; }
+  .folder-grid > .folder-item:nth-child(2) { left: 27%; top: 165px; }
+  .folder-grid > .folder-item:nth-child(3) { left: 51%; top: 108px; }
+  .folder-grid > .folder-item:nth-child(4) { left: 27%; top: 435px; }
+  .folder-grid > .folder-item:nth-child(5) { left: 51%; top: 445px; }
+  .desk-book { left: 33%; top: 0; width: clamp(95px, 11.5vw, 122px); }
+  .girl-object { right: 4%; top: 55px; width: clamp(105px, 12.5vw, 135px); }
+  .desk-earbuds { left: 81%; top: 282px; width: clamp(80px, 9.5vw, 102px); }
+  .keyboard-object { right: 0; top: 415px; width: clamp(180px, 21vw, 240px); }
+  .donut-object { left: 4%; top: 455px; width: clamp(105px, 12.8vw, 138px); }
+  .cooking-pot { left: 73%; top: 590px; width: clamp(100px, 12.2vw, 132px); }
 }
 @media (max-width:760px) {
-  .desk-surface { min-height: 1010px; }
+  .desk-surface { min-height: 1190px; }
   .desk-book { left: 5%; top: 0; width: 95px; }
-  .girl-object { top: 0; }
+  .girl-object { top: 0; right: 4%; width: clamp(95px, 18vw, 120px); }
   .folder-grid > .folder-item { width: 43%; }
-  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 140px; }
-  .folder-grid > .folder-item:nth-child(2) { left: 53%; top: 140px; }
-  .folder-grid > .folder-item:nth-child(3) { left: 3%; top: 320px; }
-  .folder-grid > .folder-item:nth-child(4) { left: 53%; top: 320px; }
-  .folder-grid > .folder-item:nth-child(5) { left: 3%; top: 500px; }
+  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 175px; }
+  .folder-grid > .folder-item:nth-child(2) { left: 53%; top: 175px; }
+  .folder-grid > .folder-item:nth-child(3) { left: 3%; top: 390px; }
+  .folder-grid > .folder-item:nth-child(4) { left: 53%; top: 390px; }
+  .folder-grid > .folder-item:nth-child(5) { left: 3%; top: 605px; }
   .folder-image { height: 125px; }
-  .donut-object { left: 58%; top: 520px; width: 28%; }
-  .keyboard-object { right: 5%; top: 700px; width: 40%; }
+  .donut-object { left: 55%; top: 625px; width: clamp(96px, 20vw, 140px); }
+  .keyboard-object { right: 5%; top: 825px; width: 40%; }
   .desk-phone { top: 700px; }
-  .desk-utility-pair { top: 850px; }
+  .desk-utility-pair { top: 1020px; }
 }
