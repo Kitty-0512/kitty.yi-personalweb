@@ -1,3 +1,6 @@
+/* Keyboard shortcut widget is hidden for now (kept in DOM for existing handlers). */
+.keyboard-object { display: none !important; }
+
 /* Bookshelf as the main desk entry: folders are revealed only on demand. */
 .desk-surface { min-height: 820px; }
 .desk-surface::after { transition: opacity .3s ease; }
