@@ -1,0 +1,172 @@
+/* Bookshelf as the main desk entry: folders are revealed only on demand. */
+.desk-surface { min-height: 820px; }
+.desk-surface::after { transition: opacity .3s ease; }
+.desk-surface.is-shelf-open::after { opacity: 0; }
+
+.bookshelf-object {
+  position: absolute;
+  z-index: 4;
+  left: 4%;
+  top: 235px;
+  width: clamp(150px, 17vw, 198px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: center;
+  transform: rotate(-2deg);
+  transition: transform .28s cubic-bezier(.22,.85,.3,1), filter .28s ease;
+}
+.bookshelf-object img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 14px rgba(78,90,82,.14));
+}
+.bookshelf-label {
+  display: block;
+  margin-top: 6px;
+  color: #5d6b60;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.bookshelf-object:hover,
+.bookshelf-object:focus-visible {
+  transform: rotate(0deg) translateY(-5px);
+  filter: drop-shadow(0 10px 8px rgba(78,90,82,.1));
+}
+.bookshelf-object:focus-visible { outline: 2px solid #8da954; outline-offset: 6px; border-radius: 16px; }
+.bookshelf-object.is-tilting { transform: rotate(6deg) translateX(6px) scale(1.025); }
+.desk-surface.is-shelf-open .bookshelf-object { transform: rotate(-1deg); }
+.desk-surface.is-shelf-open .bookshelf-object.is-tilting { transform: rotate(5deg) translateX(5px) scale(1.02); }
+
+.bookshelf-collapse {
+  position: absolute;
+  z-index: 4;
+  left: 4%;
+  top: 470px;
+  padding: 7px 14px;
+  border: 1px solid #d4ded5;
+  border-radius: 99px;
+  background: rgba(251,252,249,.94);
+  color: #5d6b60;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.bookshelf-collapse:hover,
+.bookshelf-collapse:focus-visible { background: #e8f1ea; }
+.desk-surface.is-shelf-open .bookshelf-collapse {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Collapsed folders are parked toward the bookshelf and cannot be activated. */
+.desk-surface .folder-item {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(var(--from-x, -180px), var(--from-y, 100px)) scale(.64) rotate(-7deg);
+  transition: opacity .36s cubic-bezier(.22,.85,.3,1),
+              transform .36s cubic-bezier(.22,.85,.3,1),
+              visibility .36s;
+  transition-delay: calc((4 - var(--i, 0)) * 45ms);
+}
+.desk-surface .folder-grid > .folder-item:nth-child(1) { --i: 0; --tilt: -2deg; --from-x: -210px; --from-y: 130px; }
+.desk-surface .folder-grid > .folder-item:nth-child(2) { --i: 1; --tilt: 1deg; --from-x: -340px; --from-y: 120px; }
+.desk-surface .folder-grid > .folder-item:nth-child(3) { --i: 2; --tilt: -1deg; --from-x: -470px; --from-y: 120px; }
+.desk-surface .folder-grid > .folder-item:nth-child(4) { --i: 3; --tilt: 2deg; --from-x: -290px; --from-y: 60px; }
+.desk-surface .folder-grid > .folder-item:nth-child(5) { --i: 4; --tilt: -2deg; --from-x: -420px; --from-y: 60px; }
+
+.desk-surface.is-shelf-open .folder-item {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, 0) scale(1) rotate(var(--tilt, 0deg));
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+.desk-surface.is-shelf-open .folder-item:hover,
+.desk-surface.is-shelf-open .folder-item:focus-visible {
+  transform: translateY(-8px) rotate(var(--tilt, 0deg));
+  transition-delay: 0ms;
+}
+
+/* Desktop: folders spread through the middle once the shelf is opened. */
+@media (min-width: 761px) {
+  .desk-surface.is-shelf-open .folder-grid > .folder-item { width: 15.5%; max-width: 172px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(1) { left: 27%; top: 118px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(2) { left: 45%; top: 118px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(3) { left: 63%; top: 118px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(4) { left: 36%; top: 388px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(5) { left: 54%; top: 388px; }
+
+  .girl-object { left: auto; right: 5%; top: 38px; width: clamp(105px, 12vw, 138px); }
+  .desk-book { left: auto; right: 8%; top: 215px; width: clamp(72px, 8vw, 88px); }
+  .desk-earbuds { left: auto; right: 8%; top: 375px; width: clamp(60px, 7vw, 76px); }
+  .donut-object { left: auto; right: 20%; top: 520px; width: clamp(72px, 8.5vw, 92px); }
+  .cooking-pot { left: auto; right: 5%; top: 525px; width: clamp(80px, 9.5vw, 104px); }
+  .keyboard-object { right: 1%; top: 675px; width: clamp(155px, 17vw, 195px); }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .bookshelf-object { top: 215px; width: clamp(135px, 16vw, 155px); }
+  .bookshelf-collapse { top: 405px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item { width: 15%; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(1) { left: 26%; top: 118px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(2) { left: 44%; top: 118px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(3) { left: 62%; top: 118px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(4) { left: 34%; top: 388px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(5) { left: 52%; top: 388px; }
+  .girl-object { right: 4%; }
+  .desk-book { right: 7%; width: 72px; }
+  .desk-earbuds { right: 6%; width: 60px; }
+  .donut-object { right: 21%; width: 72px; }
+  .cooking-pot { right: 4%; width: 80px; }
+  .keyboard-object { width: 155px; }
+}
+
+/* Mobile: bookshelf at left-middle, avatar top-right, decor bottom-right; folders fill the middle on tap. */
+@media (max-width: 760px) {
+  .desk-surface { min-height: 820px; }
+  .desk-surface::after,
+  .desk-surface .folder-grid::after { content: none; }
+  .bookshelf-object { left: 5%; top: 165px; width: clamp(125px, 34vw, 160px); }
+  .bookshelf-collapse { left: 5%; top: 345px; }
+  .girl-object { left: auto; right: 5%; top: 0; width: clamp(92px, 19vw, 118px); }
+  .desk-book { left: 5%; top: 0; width: 88px; }
+  .donut-object { left: auto; right: 6%; top: 440px; width: clamp(74px, 19vw, 92px); }
+  .keyboard-object { right: 5%; top: 570px; width: clamp(160px, 48%, 195px); }
+  .desk-utility-pair { left: auto; right: 5%; top: 690px; }
+
+  .desk-surface.is-shelf-open { min-height: 1000px; }
+  .desk-surface.is-shelf-open .bookshelf-object { left: 5%; top: 118px; width: 96px; }
+  .desk-surface.is-shelf-open .bookshelf-label { display: none; }
+  .desk-surface.is-shelf-open .bookshelf-collapse { left: auto; right: 6%; top: 170px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item { width: 29%; max-width: 126px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 230px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(2) { left: 36.5%; top: 230px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(3) { left: 70%; top: 230px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(4) { left: 20%; top: 410px; }
+  .desk-surface.is-shelf-open .folder-grid > .folder-item:nth-child(5) { left: 53.5%; top: 410px; }
+  .desk-surface.is-shelf-open .folder-image { height: 108px; }
+  .desk-surface.is-shelf-open .folder-name { font-size: .76rem; }
+  .desk-surface.is-shelf-open .folder-item small { font-size: .62rem; }
+  .desk-surface.is-shelf-open .donut-object { top: 600px; }
+  .desk-surface.is-shelf-open .keyboard-object { top: 735px; }
+  .desk-surface.is-shelf-open .desk-utility-pair { top: 855px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookshelf-object,
+  .bookshelf-collapse,
+  .desk-surface .folder-item,
+  .desk-surface::after { transition: none; }
+}
