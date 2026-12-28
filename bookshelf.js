@@ -6,7 +6,7 @@
   if (!shelf || !surface || !grid) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const foldables = [...grid.querySelectorAll('.folder-item:nth-child(1), .folder-item:nth-child(4), .folder-item:nth-child(5)')];
+  const foldables = [...grid.querySelectorAll('.folder-item:nth-child(2), .folder-item:nth-child(3), .folder-item:nth-child(4), .folder-item:nth-child(5)')];
   let tiltTimer = 0;
 
   const setOpen = open => {
@@ -22,7 +22,7 @@
     void shelf.offsetWidth;
     shelf.classList.add('is-tilting');
     window.clearTimeout(tiltTimer);
-    tiltTimer = window.setTimeout(() => shelf.classList.remove('is-tilting'), reduceMotion.matches ? 0 : 260);
+    tiltTimer = window.setTimeout(() => shelf.classList.remove('is-tilting'), reduceMotion.matches ? 0 : 220);
   };
 
   setOpen(false);
