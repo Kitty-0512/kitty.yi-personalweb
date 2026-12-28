@@ -50,3 +50,33 @@
     transform: translateY(-7px);
   }
 }
+
+/* Desktop layout: reserve separate space for each folder and the resume book. */
+@media (min-width:761px) {
+  .desk-surface { min-height: 720px; }
+  .folder-grid > .folder-item { width: 18%; max-width: 205px; }
+  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 115px; }
+  .folder-grid > .folder-item:nth-child(2) { left: 26%; top: 165px; }
+  .folder-grid > .folder-item:nth-child(3) { left: 53%; top: 105px; }
+  .folder-grid > .folder-item:nth-child(4) { left: 25%; top: 435px; }
+  .folder-grid > .folder-item:nth-child(5) { left: 48%; top: 410px; }
+  .desk-book { left: 34%; top: 0; width: 120px; }
+  .donut-object { left: 5%; top: 440px; }
+  .keyboard-object { right: 0; top: 400px; width: 22%; max-width: 240px; }
+}
+@media (max-width:760px) {
+  .desk-surface { min-height: 1010px; }
+  .desk-book { left: 5%; top: 0; width: 95px; }
+  .girl-object { top: 0; }
+  .folder-grid > .folder-item { width: 43%; }
+  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 140px; }
+  .folder-grid > .folder-item:nth-child(2) { left: 53%; top: 140px; }
+  .folder-grid > .folder-item:nth-child(3) { left: 3%; top: 320px; }
+  .folder-grid > .folder-item:nth-child(4) { left: 53%; top: 320px; }
+  .folder-grid > .folder-item:nth-child(5) { left: 3%; top: 500px; }
+  .folder-image { height: 125px; }
+  .donut-object { left: 58%; top: 520px; width: 28%; }
+  .keyboard-object { right: 5%; top: 700px; width: 40%; }
+  .desk-phone { top: 700px; }
+  .desk-utility-pair { top: 850px; }
+}
