@@ -1,20 +1,23 @@
 const dialog = document.getElementById('folder-dialog');
 const content = document.getElementById('folder-content');
 const title = document.getElementById('folder-dialog-title');
-const names = { camel: '01 / 内容运营', yuncai: '02 / AI 应用落地实践', xhs: '03 / 个人账号运营', agent: '04 / Data Agent', about: '关于我' };
+const names = { mayfly: '00 / AI 生态运营', camel: '01 / 内容运营', yuncai: '02 / AI 应用落地实践', xhs: '03 / 个人账号运营', agent: '04 / Data Agent', about: '关于我' };
 const previewTitles = {
+  mayfly: 'Mayfly · AI 生态运营',
   camel: '星驼 · 企业 AI 内容运营',
   yuncai: '云璨 · AI 应用落地实践',
   xhs: '小红书 · 个人账号与拼团',
   agent: 'Data Agent · 智能问数'
 };
 const previewPoints = {
+  mayfly: ['Agent 项目筛选', '注册体验反馈', '合作意向沟通'],
   camel: ['内容策划', '多平台执行', '数据复盘'],
   yuncai: ['RAG 知识库', 'Bad Case 测试', '端到端测试'],
   xhs: ['内容运营', '用户偏好投票', '拼团活动'],
   agent: ['自然语言问数', 'SQL 校验', '测试验证']
 };
 const previewImages = {
+  mayfly: './assets/folder-mint.png',
   camel: './assets/folder-mint.png',
   yuncai: './assets/folder-lavender.png',
   xhs: './assets/folder-white.png',
