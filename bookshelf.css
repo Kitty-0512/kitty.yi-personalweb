@@ -58,17 +58,6 @@
   line-height: 1.2;
   color: var(--muted-ink);
 }
-.desk-section-caption {
-  position: absolute;
-  z-index: 2;
-  left: 6%;
-  top: 96px;
-  color: var(--muted-ink);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-}
-
 /* 2. Bookshelf: the largest, most stable object on the desk. */
 .bookshelf-object {
   position: absolute;
@@ -276,7 +265,6 @@
   }
   .desk-surface.is-shelf-open::after { top: 535px; }
   .desk-surface .folder-grid::after { content: none; }
-  .desk-section-caption { display: none; }
   .desk-identity { left: 5%; top: 12px; gap: 10px; padding-bottom: 12px; }
   .desk-identity .girl-object { width: 46px; }
   .identity-copy strong { font-size: .8rem; }
