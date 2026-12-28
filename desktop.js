@@ -370,6 +370,15 @@ const cookingProgressBar = cookingDialog.querySelector('[role="progressbar"]');
 let cookingFrame = 0;
 let cookingFinishTimer = 0;
 let cookingCloseTimer = 0;
+let cookingScrollFrame = 0;
+let cookingDragId = null;
+const cookingGallery = cookingHistory.querySelector('.cooking-gallery');
+const cookingFigures = [...cookingGallery.querySelectorAll('figure')];
+const cookingPrev = document.getElementById('cooking-prev');
+const cookingNext = document.getElementById('cooking-next');
+const cookingDotsWrap = document.getElementById('cooking-dots');
+const cookingDots = [];
+let cookingIndex = 0;
 
 function setCookingProgress(value) {
   cookingPercent.textContent = `${value}%`;
@@ -377,11 +386,96 @@ function setCookingProgress(value) {
   cookingProgressBar.setAttribute('aria-valuenow', String(value));
 }
 
+function cookingStep() {
+  if (cookingFigures.length < 2) return cookingGallery.clientWidth || 1;
+  return cookingFigures[1].getBoundingClientRect().left - cookingFigures[0].getBoundingClientRect().left || 1;
+}
+
+function cookingIndexAt(offset) {
+  return Math.max(0, Math.min(cookingFigures.length - 1, Math.round(offset / cookingStep())));
+}
+
+function paintCookingIndex(index) {
+  cookingIndex = index;
+  cookingDots.forEach((dot, i) => {
+    dot.classList.toggle('is-active', i === index);
+    if (i === index) dot.setAttribute('aria-current', 'true');
+    else dot.removeAttribute('aria-current');
+  });
+  cookingPrev.disabled = index <= 0;
+  cookingNext.disabled = index >= cookingFigures.length - 1;
+}
+
+function goToCooking(index) {
+  const clamped = Math.max(0, Math.min(cookingFigures.length - 1, index));
+  paintCookingIndex(clamped);
+  cookingGallery.scrollTo({ left: Math.round(cookingStep() * clamped), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+}
+
+cookingFigures.forEach((figure, index) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.className = 'cooking-dot';
+  const label = figure.querySelector('time')?.textContent?.trim() || `第 ${index + 1} 张`;
+  dot.setAttribute('aria-label', `查看 ${label} 的装修历程`);
+  dot.addEventListener('click', () => goToCooking(index));
+  cookingDotsWrap.appendChild(dot);
+  cookingDots.push(dot);
+});
+if (cookingFigures.length < 2) cookingDotsWrap.hidden = true;
+paintCookingIndex(0);
+
+cookingPrev.addEventListener('click', () => goToCooking(cookingIndex - 1));
+cookingNext.addEventListener('click', () => goToCooking(cookingIndex + 1));
+
+cookingGallery.addEventListener('scroll', () => {
+  window.cancelAnimationFrame(cookingScrollFrame);
+  cookingScrollFrame = window.requestAnimationFrame(() => {
+    if (cookingGallery.classList.contains('is-dragging')) return;
+    const index = cookingIndexAt(cookingGallery.scrollLeft);
+    if (index !== cookingIndex) paintCookingIndex(index);
+  });
+}, { passive: true });
+
+cookingGallery.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  cookingDragId = event.pointerId;
+  cookingGallery.dataset.dragX = String(event.clientX);
+  cookingGallery.dataset.dragLeft = String(cookingGallery.scrollLeft);
+  cookingGallery.classList.add('is-dragging');
+  cookingGallery.setPointerCapture(event.pointerId);
+});
+cookingGallery.addEventListener('pointermove', event => {
+  if (event.pointerId !== cookingDragId) return;
+  cookingGallery.scrollLeft = Number(cookingGallery.dataset.dragLeft) - (event.clientX - Number(cookingGallery.dataset.dragX));
+});
+function endCookingDrag(event) {
+  if (event.pointerId !== cookingDragId) return;
+  cookingDragId = null;
+  cookingGallery.classList.remove('is-dragging');
+  if (cookingGallery.hasPointerCapture(event.pointerId)) cookingGallery.releasePointerCapture(event.pointerId);
+  goToCooking(cookingIndexAt(cookingGallery.scrollLeft));
+}
+cookingGallery.addEventListener('pointerup', endCookingDrag);
+cookingGallery.addEventListener('pointercancel', endCookingDrag);
+
+cookingDialog.addEventListener('keydown', event => {
+  if (cookingHistory.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    goToCooking(cookingIndex - 1);
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    goToCooking(cookingIndex + 1);
+  }
+});
+
 function revealCookingHistory() {
   cookingLoading.hidden = true;
   cookingHistory.hidden = false;
   cookingDialog.setAttribute('aria-labelledby', 'cooking-history-title');
-  cookingHistory.querySelector('.cooking-gallery').scrollLeft = 0;
+  cookingGallery.scrollLeft = 0;
+  paintCookingIndex(0);
   if (reduceMotion.matches) {
     cookingHistory.classList.add('is-revealed');
   } else {
@@ -448,11 +542,15 @@ cookingDialog.addEventListener('cancel', event => {
 });
 cookingDialog.addEventListener('close', () => {
   window.cancelAnimationFrame(cookingFrame);
+  window.cancelAnimationFrame(cookingScrollFrame);
   window.clearTimeout(cookingFinishTimer);
   window.clearTimeout(cookingCloseTimer);
   cookingFrame = 0;
+  cookingScrollFrame = 0;
   cookingFinishTimer = 0;
   cookingCloseTimer = 0;
+  cookingDragId = null;
+  cookingGallery.classList.remove('is-dragging');
   cookingDialog.classList.remove('is-closing');
   cookingTrigger.focus();
 });
