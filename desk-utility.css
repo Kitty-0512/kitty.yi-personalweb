@@ -2,17 +2,15 @@
 .desk-utility-pair { display: contents; }
 
 @media (max-width: 760px) {
-  .desk-surface { min-height: 850px; }
   .desk-utility-pair {
     position: absolute;
     z-index: 3;
-    top: 680px;
-    left: 7%;
-    right: 7%;
+    left: 6%;
+    right: 6%;
     display: flex;
     align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
+    justify-content: flex-end;
+    gap: 14px;
   }
   .desk-utility-pair > .cooking-pot,
   .desk-utility-pair > .desk-earbuds {
@@ -20,8 +18,8 @@
     left: auto;
     right: auto;
     top: auto;
-    width: calc((100% - 16px) / 2);
-    max-width: 145px;
+    width: calc((100% - 14px) / 2);
+    max-width: 112px;
     min-width: 0;
     margin: 0;
     display: flex;
@@ -30,56 +28,105 @@
     justify-content: flex-end;
     transform: none;
   }
-  .desk-utility-pair .cooking-pot > img { width: 116px; max-width: 100%; height: auto; }
+  .desk-utility-pair .cooking-pot > img { width: 96px; max-width: 100%; height: auto; }
   .desk-utility-pair .desk-earbuds img {
-    width: 130px;
+    width: 106px;
     max-width: 100%;
-    height: 116px;
+    height: 96px;
     object-fit: contain;
   }
   .desk-utility-pair > button::after {
     margin-top: 3px;
-    font-size: .72rem;
+    font-size: .7rem;
     color: #69796b;
     white-space: nowrap;
   }
   .desk-utility-pair > .cooking-pot:hover,
-  .desk-utility-pair > .cooking-pot:focus-visible,
   .desk-utility-pair > .desk-earbuds:hover,
+  .desk-utility-pair > .cooking-pot:focus-visible,
   .desk-utility-pair > .desk-earbuds:focus-visible {
     transform: translateY(-7px);
   }
 }
 
-/* Desktop layout: give every folder and desk object its own clear space. */
-@media (min-width:761px) {
-  .desk-surface { min-height: 780px; }
-  .folder-grid > .folder-item { width: 18%; max-width: 205px; }
-  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 112px; }
-  .folder-grid > .folder-item:nth-child(2) { left: 27%; top: 165px; }
-  .folder-grid > .folder-item:nth-child(3) { left: 51%; top: 108px; }
-  .folder-grid > .folder-item:nth-child(4) { left: 27%; top: 435px; }
-  .folder-grid > .folder-item:nth-child(5) { left: 51%; top: 445px; }
-  .desk-book { left: 33%; top: 0; width: clamp(95px, 11.5vw, 122px); }
-  .girl-object { right: 4%; top: 55px; width: clamp(105px, 12.5vw, 135px); }
-  .desk-earbuds { left: 81%; top: 282px; width: clamp(80px, 9.5vw, 102px); }
-  .keyboard-object { right: 0; top: 415px; width: clamp(180px, 21vw, 240px); }
-  .donut-object { left: 4%; top: 455px; width: clamp(105px, 12.8vw, 138px); }
-  .cooking-pot { left: 73%; top: 590px; width: clamp(100px, 12.2vw, 132px); }
+/* Desktop: work zone on the left, personal zone on the right, separated by a quiet hairline. */
+@media (min-width: 761px) {
+  .desk-surface { min-height: 800px; }
+  .desk-surface::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 48px;
+    bottom: 48px;
+    left: 64%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(118,110,122,.16) 16%, rgba(118,110,122,.16) 84%, transparent);
+    pointer-events: none;
+  }
+  .folder-grid > .folder-item { width: 16%; max-width: 185px; }
+  /* Main work area: three case folders in one aligned group, top-left. */
+  .folder-grid > .folder-item:nth-child(1) { left: 4%; top: 76px; }
+  .folder-grid > .folder-item:nth-child(2) { left: 23%; top: 76px; }
+  .folder-grid > .folder-item:nth-child(3) { left: 42%; top: 76px; }
+  /* Secondary practice: a smaller, indented row below. */
+  .folder-grid > .folder-item:nth-child(4),
+  .folder-grid > .folder-item:nth-child(5) { width: 14.5%; max-width: 168px; }
+  .folder-grid > .folder-item:nth-child(4) { left: 13%; top: 396px; }
+  .folder-grid > .folder-item:nth-child(5) { left: 32%; top: 396px; }
+  /* Personal zone: avatar as the focal entry, resume book paired just beneath it. */
+  .girl-object { right: 5%; top: 38px; width: clamp(105px, 12vw, 138px); }
+  .desk-book { left: auto; right: 13%; top: 225px; width: clamp(72px, 8vw, 90px); }
+  /* Light decorations: scaled down and anchored to the right/bottom edge. */
+  .desk-earbuds { left: auto; right: 6%; top: 370px; width: clamp(66px, 7.5vw, 84px); }
+  .donut-object { left: auto; right: 24%; top: 490px; width: clamp(78px, 9vw, 100px); }
+  .cooking-pot { left: auto; right: 11%; top: 505px; width: clamp(88px, 10.5vw, 112px); }
+  .keyboard-object { right: 1%; top: 660px; width: clamp(165px, 18vw, 205px); }
 }
-@media (max-width:760px) {
-  .desk-surface { min-height: 1190px; }
-  .desk-book { left: 5%; top: 0; width: 95px; }
-  .girl-object { top: 0; right: 4%; width: clamp(95px, 18vw, 120px); }
-  .folder-grid > .folder-item { width: 43%; }
-  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: 175px; }
-  .folder-grid > .folder-item:nth-child(2) { left: 53%; top: 175px; }
-  .folder-grid > .folder-item:nth-child(3) { left: 3%; top: 390px; }
-  .folder-grid > .folder-item:nth-child(4) { left: 53%; top: 390px; }
-  .folder-grid > .folder-item:nth-child(5) { left: 3%; top: 605px; }
-  .folder-image { height: 125px; }
-  .donut-object { left: 55%; top: 625px; width: clamp(96px, 20vw, 140px); }
-  .keyboard-object { right: 5%; top: 825px; width: 40%; }
-  .desk-phone { top: 700px; }
-  .desk-utility-pair { top: 1020px; }
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .girl-object { right: 4%; }
+  .desk-book { right: 13%; top: 235px; width: 72px; }
+  .desk-earbuds { right: 5%; top: 370px; width: 66px; }
+  .donut-object { right: 25%; top: 490px; width: 70px; }
+  .cooking-pot { right: 8%; top: 505px; width: 78px; }
+  .keyboard-object { right: 1%; top: 630px; width: 150px; }
+}
+
+/* Mobile: same two-zone hierarchy, stacked as personal header -> work group -> secondary -> edge decor. */
+@media (max-width: 760px) {
+  .desk-surface {
+    --main-top: clamp(145px, 32vw, 240px);
+    --line-top: calc(var(--main-top) + 170px);
+    --second-top: calc(var(--main-top) + 195px);
+    --decor-top: calc(var(--main-top) + 385px);
+    --utility-top: calc(var(--main-top) + 580px);
+    min-height: max(880px, calc(var(--main-top) + 720px));
+  }
+  .desk-surface::after { content: none; }
+  .desk-book { left: 5%; top: 0; width: 88px; }
+  .girl-object { top: 0; right: 5%; width: clamp(92px, 19vw, 118px); }
+  .folder-grid > .folder-item { width: 27%; max-width: 126px; }
+  .folder-grid > .folder-item:nth-child(1) { left: 3%; top: var(--main-top); }
+  .folder-grid > .folder-item:nth-child(2) { left: 36.5%; top: var(--main-top); }
+  .folder-grid > .folder-item:nth-child(3) { left: 70%; top: var(--main-top); }
+  .folder-grid > .folder-item:nth-child(4),
+  .folder-grid > .folder-item:nth-child(5) { width: 26%; max-width: 116px; }
+  .folder-grid > .folder-item:nth-child(4) { left: 10%; top: var(--second-top); }
+  .folder-grid > .folder-item:nth-child(5) { left: 44%; top: var(--second-top); }
+  .folder-grid::after {
+    content: "";
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: var(--line-top);
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(118,110,122,.14) 18%, rgba(118,110,122,.14) 82%, transparent);
+    pointer-events: none;
+  }
+  .folder-image { height: 108px; }
+  .folder-name { font-size: .76rem; }
+  .folder-item small { font-size: .62rem; }
+  .donut-object { left: 5%; top: var(--decor-top); width: clamp(76px, 19vw, 96px); }
+  .keyboard-object { right: 3%; top: calc(var(--decor-top) + 5px); width: clamp(170px, 50%, 210px); }
+  .desk-utility-pair { top: var(--utility-top); }
 }
