@@ -104,7 +104,7 @@ document.querySelector('#yuncai .yuncai-work-grid')?.after(yuncaiOutputs);
 const agentOutputs = document.createElement('section');
 agentOutputs.className = 'project-output-notes';
 agentOutputs.innerHTML = `
-  <div class="project-output-head"><span>FROM QUESTION TO EVIDENCE</span><h3>从问题到结论的实际界面</h3><p>公开仓库保留了问数、执行轨迹、SQL、图表和结论截图，可按下面的顺序核对项目链路。</p></div>
+  <div class="project-output-head"><h3>从问题到结论的实际界面</h3><p>公开仓库保留了问数、执行轨迹、SQL、图表和结论截图，可按下面的顺序核对项目链路。</p></div>
   <div class="project-output-grid">
     <article><b>01 / 提问与规划</b><p>用户输入“最近 30 天 SEO 流量为什么下降？”，系统经意图路由和一次性规划，展示步骤与耗时。</p></article>
     <article><b>02 / 查询与解释</b><p>生成 SQL 后呈现数据表、图表与核心结论；部分步骤失败时保留边界说明，避免把不完整结果写成确定判断。</p></article>
