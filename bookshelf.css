@@ -107,35 +107,6 @@
 .bookshelf-object.is-tilting { transform: rotate(4deg) translateX(4px); }
 .desk-surface.is-shelf-open .bookshelf-object.is-tilting { transform: rotate(-4deg) translateX(-4px); }
 
-.bookshelf-collapse {
-  position: absolute;
-  z-index: 4;
-  left: 6%;
-  top: calc(190px + var(--shelf-w) + 26px);
-  padding: 6px 12px;
-  border: 1px solid #d6d9d2;
-  border-radius: 99px;
-  background: rgba(250,249,246,.9);
-  color: var(--muted-ink);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  pointer-events: none;
-  transition: opacity .24s ease, visibility .24s, transform .24s ease;
-}
-.bookshelf-collapse:hover,
-.bookshelf-collapse:focus-visible { background: #e9eee7; color: #4f4a53; }
-.desk-surface.is-shelf-open .bookshelf-collapse {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  pointer-events: auto;
-}
-
 /* 3. Case group: 00–04 in a tidy 3+2 grid, uniform size, spacing and bottom alignment. */
 .desk-surface .folder-grid > .folder-item {
   position: absolute;
@@ -230,7 +201,8 @@
   position: absolute;
   z-index: 2;
   right: 6%;
-  bottom: 18px;
+  top: var(--group-top);
+  bottom: auto;
   width: var(--d);
   height: calc(var(--d) * 4 + var(--decor-gap) * 3);
   display: flex;
@@ -312,12 +284,6 @@
 
   .bookshelf-object { left: var(--group-left); top: 84px; width: var(--shelf-w); }
   .bookshelf-label { font-size: .72rem; }
-  .bookshelf-collapse {
-    left: calc(var(--group-left) + var(--shelf-w) + 20px);
-    top: 126px;
-    font-size: .68rem;
-  }
-
   .desk-surface .folder-name { font-size: .76rem; }
   .desk-surface .folder-item small { font-size: .62rem; }
 
@@ -325,13 +291,13 @@
     --d: 40px;
     --decor-gap: 8px;
     right: 5%;
+    top: auto;
     bottom: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bookshelf-object,
-  .bookshelf-collapse,
   .desk-surface .folder-grid > .folder-item,
   .desk-surface .folder-image,
   .desk-surface,

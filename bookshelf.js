@@ -1,6 +1,5 @@
 (() => {
   const shelf = document.getElementById('bookshelf-toggle');
-  const collapse = document.getElementById('bookshelf-collapse');
   const surface = document.querySelector('.desk-surface');
   const grid = document.getElementById('folder-grid');
   if (!shelf || !surface || !grid) return;
@@ -30,7 +29,6 @@
   shelf.classList.remove('is-tilting');
 
   shelf.addEventListener('click', () => setOpen(!surface.classList.contains('is-shelf-open')));
-  if (collapse) collapse.addEventListener('click', () => setOpen(false));
 
   surface.addEventListener('click', event => {
     if (event.target === surface && surface.classList.contains('is-shelf-open')) setOpen(false);
