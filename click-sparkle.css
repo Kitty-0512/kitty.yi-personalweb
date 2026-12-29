@@ -1,0 +1,67 @@
+/* Global click sparkle: retro comic five-point stars on every click.
+   The layer lives in the top layer (popover) so stars also show above open dialogs,
+   and never intercepts pointer events. */
+.click-sparkle-layer {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+.click-sparkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: click-sparkle-burst var(--dur) cubic-bezier(.22, .68, .32, 1) var(--delay) both;
+}
+.click-sparkle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.click-sparkle polygon {
+  fill: var(--star-fill);
+  stroke: #141414;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+@keyframes click-sparkle-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.15) rotate(0deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx) * .3), calc(-50% + var(--ty) * .3 - var(--lift) * .25)) scale(1.18) rotate(calc(var(--rot) * .2));
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx) * .56), calc(-50% + var(--ty) * .56 - var(--lift) * .5)) scale(.9) rotate(calc(var(--rot) * .42));
+  }
+  48% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx) * .76), calc(-50% + var(--ty) * .76 - var(--lift) * .72)) scale(1.08) rotate(calc(var(--rot) * .62));
+  }
+  70% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx) * .92), calc(-50% + var(--ty) * .92 - var(--lift) * .9)) scale(.96) rotate(calc(var(--rot) * .86));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty) - var(--lift))) scale(.6) rotate(var(--rot));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .click-sparkle-layer { display: none !important; }
+}
