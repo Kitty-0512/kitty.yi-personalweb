@@ -230,7 +230,8 @@
   .desk-surface::after { content: none; }
 }
 
-/* Mobile: identity -> bookshelf + decor column side by side -> 3+2 cases shown directly. */
+/* Mobile: identity -> bookshelf + decor column side by side -> 3+2 cases.
+   Starts open so cases are visible at once, and the shelf still toggles them. */
 @media (max-width: 760px) {
   .desk-surface {
     --pad: 5%;
@@ -241,7 +242,8 @@
     --group-left: max(var(--pad), calc((100% - 3 * var(--col-w) - 2 * var(--gap)) / 2));
     --group-top: 296px;
     --shelf-w: clamp(96px, 28vw, 126px);
-    min-height: calc(var(--group-top) + 2 * var(--item-h) + var(--gap) + 26px);
+    min-height: 292px;
+    transition: min-height .32s cubic-bezier(.22,.85,.3,1);
   }
   .desk-surface.is-shelf-open {
     min-height: calc(var(--group-top) + 2 * var(--item-h) + var(--gap) + 26px);
@@ -254,8 +256,10 @@
     width: auto;
     height: 1px;
     background: linear-gradient(to right, transparent, var(--hairline) 16%, var(--hairline) 84%, transparent);
+    opacity: 0;
+    transition: opacity .24s ease;
   }
-  .desk-surface.is-shelf-open::after { top: 280px; }
+  .desk-surface.is-shelf-open::after { top: 280px; opacity: 1; }
   .desk-surface .folder-grid::after { content: none; }
   .desk-identity { left: 5%; top: 12px; gap: 10px; padding-bottom: 12px; }
   .desk-identity .girl-object { width: 46px; }
@@ -265,16 +269,6 @@
   .bookshelf-object { left: var(--group-left); top: 84px; width: var(--shelf-w); }
   .desk-surface .folder-name { font-size: .76rem; }
   .desk-surface .folder-item small { font-size: .62rem; }
-
-  /* Mobile shows every case immediately; no tap needed and no empty desk area. */
-  .desk-surface .folder-grid > .folder-item,
-  .desk-surface.is-shelf-open .folder-grid > .folder-item {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: none;
-    transition-delay: calc(var(--i, 0) * 75ms);
-  }
 
   .desk-decor {
     --d: 40px;
