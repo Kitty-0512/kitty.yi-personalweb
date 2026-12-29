@@ -80,14 +80,6 @@
   filter: drop-shadow(0 12px 12px rgba(78,90,82,.13));
   transition: filter .22s ease;
 }
-.bookshelf-label {
-  display: block;
-  margin-top: 4px;
-  color: #4f4a53;
-  font-size: .82rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-}
 .bookshelf-object:hover,
 .bookshelf-object:focus-visible { transform: translateY(-3px); }
 .bookshelf-object:hover img,
@@ -271,7 +263,6 @@
   .identity-copy span { font-size: .68rem; }
 
   .bookshelf-object { left: var(--group-left); top: 84px; width: var(--shelf-w); }
-  .bookshelf-label { font-size: .72rem; }
   .desk-surface .folder-name { font-size: .76rem; }
   .desk-surface .folder-item small { font-size: .62rem; }
 
