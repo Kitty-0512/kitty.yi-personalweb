@@ -245,6 +245,12 @@
     min-height: 292px;
     transition: min-height .32s cubic-bezier(.22,.85,.3,1);
   }
+  /* Let the section hug the surface so the footer sits right under the folded shelf
+     and is pushed down smoothly as the cases spring open. */
+  .desk {
+    min-height: 0;
+    padding-bottom: 28px;
+  }
   .desk-surface.is-shelf-open {
     min-height: calc(var(--group-top) + 2 * var(--item-h) + var(--gap) + 26px);
   }
