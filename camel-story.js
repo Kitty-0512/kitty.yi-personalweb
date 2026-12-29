@@ -29,8 +29,8 @@
     </section>
     <div class="camel-unfold" id="camel-unfold" hidden>
       <div class="camel-pages">
-        <article class="camel-page camel-page-a"><h3>一只懂AI的驼</h3><p>AI 实操与知识分享型账号 · 卡通骆驼 IP</p><div class="camel-tags"><span>技术热点</span><span>AI 工具</span><span>行业案例</span><span>企业 AI 落地</span></div><button class="camel-proof" type="button" data-camel-image="./assets/evidence/account-a-home.png" aria-label="放大一只懂AI的驼主页截图"><img src="./assets/evidence/account-a-home.png" alt="一只懂AI的驼的小红书主页"></button></article>
-        <article class="camel-page camel-page-b"><h3>tuo驼顾问</h3><p>企业 AI 顾问与方法论型账号 · 专业顾问形象</p><div class="camel-tags"><span>CRM / ERP</span><span>Agent 应用</span><span>落地误区</span><span>业务方法</span></div><button class="camel-proof" type="button" data-camel-image="./assets/evidence/account-b-home.png" aria-label="放大tuo驼顾问主页截图"><img src="./assets/evidence/account-b-home.png" alt="tuo驼顾问的小红书主页"></button></article>
+        <article class="camel-page camel-page-a"><h3>一只懂AI的驼</h3><p>AI 实操与知识分享型账号 · 卡通骆驼 IP</p><div class="camel-tags"><span>技术热点</span><span>AI 工具</span><span>行业案例</span><span>企业 AI 落地</span></div><button class="camel-proof" type="button" data-camel-image="./assets/evidence/account-a-home.png" aria-label="放大一只懂AI的驼主页截图"><img src="./assets/evidence/account-a-home.png" alt="一只懂AI的驼的小红书主页" loading="lazy" decoding="async"></button></article>
+        <article class="camel-page camel-page-b"><h3>tuo驼顾问</h3><p>企业 AI 顾问与方法论型账号 · 专业顾问形象</p><div class="camel-tags"><span>CRM / ERP</span><span>Agent 应用</span><span>落地误区</span><span>业务方法</span></div><button class="camel-proof" type="button" data-camel-image="./assets/evidence/account-b-home.png" aria-label="放大tuo驼顾问主页截图"><img src="./assets/evidence/account-b-home.png" alt="tuo驼顾问的小红书主页" loading="lazy" decoding="async"></button></article>
       </div>
       <div class="camel-analysis">
         <section><span>01 / PROJECT BACKGROUND</span><h3>项目背景</h3><p>参与两个企业 AI 内容账号在小红书、抖音、视频号的运营测试，围绕企业 AI 化、智能体应用和行业案例制作内容。目标用户包括企业老板、业务负责人和 IT 数字化负责人；内容也承接企业 AI 咨询需求。</p><div class="camel-facts"><b>2 个账号</b><b>3 个平台</b><b>企业 AI 主题</b><b>商业线索承接</b></div></section>
