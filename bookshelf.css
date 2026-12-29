@@ -230,7 +230,7 @@
   .desk-surface::after { content: none; }
 }
 
-/* Mobile: identity -> bookshelf -> 3+2 cases -> one bottom-right decor cluster. */
+/* Mobile: identity -> bookshelf + decor column side by side -> 3+2 cases shown directly. */
 @media (max-width: 760px) {
   .desk-surface {
     --pad: 5%;
@@ -239,23 +239,23 @@
     --col-w: min(128px, calc((100% - 2 * var(--pad) - 2 * var(--gap)) / 3));
     --item-h: calc(var(--img-h) + 40px);
     --group-left: max(var(--pad), calc((100% - 3 * var(--col-w) - 2 * var(--gap)) / 2));
-    --group-top: 232px;
+    --group-top: 296px;
     --shelf-w: clamp(96px, 28vw, 126px);
-    min-height: 470px;
-    transition: min-height .3s cubic-bezier(.22,.85,.3,1);
+    min-height: calc(var(--group-top) + 2 * var(--item-h) + var(--gap) + 26px);
   }
-  .desk-surface.is-shelf-open { min-height: 740px; }
+  .desk-surface.is-shelf-open {
+    min-height: calc(var(--group-top) + 2 * var(--item-h) + var(--gap) + 26px);
+  }
   .desk-surface::after {
-    top: 260px;
+    top: 280px;
     bottom: auto;
     left: 5%;
     right: 5%;
     width: auto;
     height: 1px;
     background: linear-gradient(to right, transparent, var(--hairline) 16%, var(--hairline) 84%, transparent);
-    transition: top .3s cubic-bezier(.22,.85,.3,1);
   }
-  .desk-surface.is-shelf-open::after { top: 535px; }
+  .desk-surface.is-shelf-open::after { top: 280px; }
   .desk-surface .folder-grid::after { content: none; }
   .desk-identity { left: 5%; top: 12px; gap: 10px; padding-bottom: 12px; }
   .desk-identity .girl-object { width: 46px; }
@@ -266,12 +266,22 @@
   .desk-surface .folder-name { font-size: .76rem; }
   .desk-surface .folder-item small { font-size: .62rem; }
 
+  /* Mobile shows every case immediately; no tap needed and no empty desk area. */
+  .desk-surface .folder-grid > .folder-item,
+  .desk-surface.is-shelf-open .folder-grid > .folder-item {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 75ms);
+  }
+
   .desk-decor {
     --d: 40px;
     --decor-gap: 8px;
     right: 5%;
-    top: auto;
-    bottom: 16px;
+    top: 84px;
+    bottom: auto;
   }
 }
 
