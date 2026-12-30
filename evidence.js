@@ -1,5 +1,4 @@
-// Account screenshots are kept with the case they document. The five job
-// descriptions are the owner's target roles and live in the About panel.
+// Account screenshots are kept with the case they document.
 const evidenceGroups = [
   {
     target: 'yuncai', title: '实习期间接触的系统界面', intro: '以下为智能报告生成系统 V1.0 交付资料中的界面截图，展示实习期间参与测试的功能模块。',
@@ -52,16 +51,6 @@ const evidenceGroups = [
     items: [
       ['camel-09-redacted.png', '小红书｜业务咨询与联系方式承接', '咨询沟通截图（隐去个人信息）'],
       ['camel-10-redacted.png', '视频号｜私信需求沟通', '咨询沟通截图（隐去个人信息）']
-    ]
-  },
-  {
-    target: 'about', title: '目标岗位 JD', intro: '这 5 个是我正在对照准备的用户运营、产品运营与平台内容运营岗位。每张下方列出核心要求，以及我已有的对应经历。', roleGroup: true,
-    items: [
-      ['camel-11.png', 'AI 校招产品｜用户运营实习生', '目标岗位 01', '核心要求：C 端用户增长、活动执行、用户需求调研与反馈整理。', '对应经历：个人账号投票与社群沟通；星驼内容发布和咨询需求整理。'],
-      ['camel-12.png', '影石 Insta360｜产品运营实习生', '目标岗位 02', '核心要求：版本宣发、卖点与内容策划、上线执行、数据跟踪及用户反馈。', '对应经历：星驼企业 AI 内容脚本与数据复盘；云璨 AI 应用功能验收。'],
-      ['camel-13.png', '创作者方向｜用户运营实习生', '目标岗位 03', '核心要求：创作者内容支持、运营协作、日常数据复盘与策略优化。', '对应经历：个人小红书持续创作、225 人投票和 3 次拼团沟通。'],
-      ['camel-14.png', '平台内容与用户运营实习生', '目标岗位 04', '核心要求：AI 角色体验维护、内容策划发布、社区活动与 UGC 共创。', '对应经历：星驼 AI 场景内容制作；个人账号内容互动与活动执行。'],
-      ['camel-15.png', '社区与活动｜用户运营实习生', '目标岗位 05', '核心要求：活动发布、社群互动、微信及平台内容维护。', '对应经历：个人社群及拼团活动；星驼多平台发布与私信回复。']
     ]
   },
   {
