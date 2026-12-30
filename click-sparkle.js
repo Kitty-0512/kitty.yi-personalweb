@@ -5,29 +5,48 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const rand = (min, max) => min + Math.random() * (max - min);
 
-  const layer = document.createElement('div');
-  layer.className = 'click-sparkle-layer';
-  layer.setAttribute('aria-hidden', 'true');
   // Popover puts the layer in the top layer so stars also appear above open dialogs.
-  const usePopover = typeof layer.showPopover === 'function';
-  if (usePopover) layer.setAttribute('popover', 'manual');
-  document.body.appendChild(layer);
-
+  const usePopover = typeof HTMLElement.prototype.showPopover === 'function';
+  const makeLayer = () => {
+    const el = document.createElement('div');
+    el.className = 'click-sparkle-layer';
+    el.setAttribute('aria-hidden', 'true');
+    if (usePopover) el.setAttribute('popover', 'manual');
+    document.body.appendChild(el);
+    return el;
+  };
+  let layer = makeLayer();
   let alive = 0;
 
-  const raiseLayer = () => {
+  const showLayer = () => {
     if (!usePopover) return;
     try {
-      if (layer.matches(':popover-open')) layer.hidePopover();
-      layer.showPopover();
+      if (!layer.matches(':popover-open')) layer.showPopover();
     } catch (error) {
       /* ignore: fall back to the plain fixed layer */
     }
   };
 
+  // A dialog opening jumps into the top layer above the sparkle layer. Rather than
+  // hiding the layer (which cancels the running star animations), swap in a fresh
+  // popover on top and carry the stars over.
+  const raiseAboveDialog = () => {
+    if (!usePopover) return;
+    try {
+      const next = makeLayer();
+      next.showPopover();
+      while (layer.firstElementChild) next.appendChild(layer.firstElementChild);
+      if (layer.matches(':popover-open')) layer.hidePopover();
+      layer.remove();
+      layer = next;
+    } catch (error) {
+      /* ignore: keep the current layer */
+    }
+  };
+
   const burst = (x, y) => {
     if (alive >= MAX_ALIVE) return;
-    raiseLayer();
+    showLayer();
     const count = 5 + Math.floor(Math.random() * 4); // 5–8 stars
     for (let i = 0; i < count; i += 1) {
       const star = document.createElement('span');
@@ -58,7 +77,7 @@
         star.remove();
       };
       star.addEventListener('animationend', destroy, { once: true });
-      window.setTimeout(destroy, dur + delay + 160); // safety net
+      window.setTimeout(destroy, dur + delay + 650); // safety net (allows for a layer swap)
       layer.appendChild(star);
     }
   };
@@ -67,5 +86,10 @@
     if (event.button !== undefined && event.button !== 0) return;
     if (reduce.matches) return;
     burst(event.clientX, event.clientY);
+  }, true);
+
+  document.addEventListener('toggle', event => {
+    const target = event.target;
+    if (target instanceof HTMLDialogElement && target.open) raiseAboveDialog();
   }, true);
 })();
