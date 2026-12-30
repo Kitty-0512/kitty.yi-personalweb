@@ -292,3 +292,7 @@
   .desk-surface,
   .desk-surface::after { transition: none; }
 }
+
+/* Clean pass: flatten the case preview so the dialog is not a box inside a box. */
+.folder-preview { background: transparent; }
+.folder-preview::before { content: none; }

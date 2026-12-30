@@ -41,9 +41,6 @@ function makePreview(key, section, button) {
 
   const copy = document.createElement('div');
   copy.className = 'folder-preview-copy';
-  const eyebrow = document.createElement('span');
-  eyebrow.className = 'folder-preview-eyebrow';
-  eyebrow.textContent = names[key];
   const heading = document.createElement('h2');
   heading.textContent = previewTitles[key];
   const description = document.createElement('p');
@@ -66,7 +63,7 @@ function makePreview(key, section, button) {
     content.scrollTop = 0;
     document.getElementById('close-folder').focus();
   });
-  copy.append(eyebrow, heading, description, points, more);
+  copy.append(heading, description, points, more);
   preview.append(art, copy);
   return preview;
 }
