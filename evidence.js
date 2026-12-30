@@ -201,29 +201,11 @@ for (const group of evidenceGroups) {
     caption.innerHTML = `<strong></strong><small></small>`;
     caption.querySelector('strong').textContent = title;
     caption.querySelector('small').textContent = period;
-    if (group.roleGroup) {
-      const requirementLine = document.createElement('p');
-      requirementLine.className = 'evidence-role-detail';
-      requirementLine.textContent = requirement;
-      const matchLine = document.createElement('p');
-      matchLine.className = 'evidence-role-match';
-      matchLine.textContent = match;
-      caption.append(requirementLine, matchLine);
-    }
     figure.append(button, caption);
     grid.append(figure);
   }
   section.append(grid);
   caseBody.append(section);
-  if (group.roleGroup) {
-    section.id = 'target-roles';
-    const jump = document.createElement('button');
-    jump.type = 'button';
-    jump.className = 'target-roles-jump';
-    jump.textContent = '查看目标岗位 JD ↓';
-    jump.addEventListener('click', () => section.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    document.querySelector('#about .about-profile > div')?.append(jump);
-  }
 }
 
 viewer.querySelector('#evidence-viewer-close').addEventListener('click', () => viewer.close());
