@@ -9,8 +9,18 @@
   --group-left: 30%;
   --group-top: 124px;
   --shelf-w: clamp(140px, 18vw, 205px);
-  min-height: clamp(560px, 50vw, 640px);
+  /* Folded height hugs the shelf and decor column; opening the shelf grows it. */
+  --shelf-bottom: calc(190px + var(--shelf-w));
+  --decor-bottom: calc(var(--group-top) + 4 * clamp(52px, 5.6vw, 68px) + 3 * 12px);
+  --open-bottom: calc(var(--group-top) + 2 * var(--item-h) + var(--gap));
+  min-height: calc(max(var(--shelf-bottom), var(--decor-bottom)) + 28px);
+  transition: min-height .32s cubic-bezier(.22,.85,.3,1);
 }
+.desk-surface.is-shelf-open {
+  min-height: calc(max(var(--shelf-bottom), var(--decor-bottom), var(--open-bottom)) + 28px);
+}
+/* Let the section hug the surface so the footer sits right under the desk, not at a fixed screen height. */
+.desk { min-height: 0; padding-bottom: 28px; }
 .desk-surface::after {
   content: "";
   position: absolute;
