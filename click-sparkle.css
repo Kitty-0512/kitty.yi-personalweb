@@ -32,9 +32,10 @@
 }
 .click-sparkle polygon {
   fill: var(--star-fill);
-  stroke: #141414;
-  stroke-width: 2.5;
+  stroke: #6b6285;
+  stroke-width: 2.2;
   stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgba(122, 110, 150, .28));
 }
 @keyframes click-sparkle-burst {
   0% {

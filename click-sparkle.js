@@ -1,5 +1,5 @@
 (() => {
-  const COLORS = ['#4f7cff', '#9b5cf6', '#ff6fb5', '#4fc978']; // blue, purple, pink, green
+  const COLORS = ['#8ecbff', '#c3a6ff', '#ffb3d6', '#a5e8c2']; // pastel blue, purple, pink, mint green
   const STAR = '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26';
   const MAX_ALIVE = 96;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
