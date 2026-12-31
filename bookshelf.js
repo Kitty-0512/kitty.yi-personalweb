@@ -69,42 +69,13 @@
     bin.classList.toggle('is-scattered', scattered);
     bin.classList.toggle('is-returning', !scattered);
     bin.setAttribute('aria-pressed', String(scattered));
-    bin.setAttribute('aria-label', scattered ? '点击垃圾桶，扶起来并收回纸团' : '点击垃圾桶，侧躺倒出三团纸');
+    bin.setAttribute('aria-label', scattered ? '点击垃圾桶，扶起来并收回纸团' : '点击垃圾桶，向左倒出三团纸');
     if (scattered) {
       bin.classList.remove('is-toppling');
       void bin.offsetWidth;
       bin.classList.add('is-toppling');
       window.clearTimeout(timer);
       timer = window.setTimeout(settle, 860);
-    } else {
-      settle();
-    }
-  });
-})();
-
-(() => {
-  const sofa = document.querySelector('.desk-sofa');
-  if (!sofa) return;
-  let toppled = false;
-  let timer = 0;
-  const settle = () => {
-    sofa.classList.remove('is-falling');
-    window.clearTimeout(timer);
-  };
-  sofa.addEventListener('animationend', event => {
-    if (event.target === sofa.querySelector('img') && event.animationName === 'sofa-fall') settle();
-  });
-  sofa.addEventListener('click', () => {
-    toppled = !toppled;
-    sofa.classList.toggle('is-toppled', toppled);
-    sofa.setAttribute('aria-pressed', String(toppled));
-    sofa.setAttribute('aria-label', toppled ? '点击把沙发扶起来' : '点击让沙发向靠背方向摔倒');
-    if (toppled) {
-      sofa.classList.remove('is-falling');
-      void sofa.offsetWidth;
-      sofa.classList.add('is-falling');
-      window.clearTimeout(timer);
-      timer = window.setTimeout(settle, 800);
     } else {
       settle();
     }
