@@ -335,9 +335,9 @@
 .desk-sofa.is-tucked img { transform: translateX(var(--sofa-dodge)) rotate(-2deg); }
 .desk-trash {
   --sc: 1;
-  --tx1: -104px; --ty1: -102px; --rot1: -42deg;
-  --tx2: -72px;  --ty2: -136px; --rot2: 26deg;
-  --tx3: -40px;  --ty3: -86px;  --rot3: 64deg;
+  --tx1: -130px; --ty1: -190px; --rot1: -42deg;
+  --tx2: -70px;  --ty2: -230px; --rot2: 26deg;
+  --tx3: -15px;  --ty3: -165px; --rot3: 64deg;
   --ball: 34px;
   position: absolute;
   z-index: 1;
@@ -368,10 +368,10 @@
 .desk-trash.is-toppling .trash-img { animation: trash-topple .76s cubic-bezier(.26,.85,.32,1) both; }
 @keyframes trash-topple {
   0%   { transform: rotate(0deg) translateY(0); }
-  12%  { transform: rotate(-8deg) translateY(-4px); }
-  48%  { transform: rotate(86deg) translateY(11px); }
-  66%  { transform: rotate(68deg) translateY(4px); }
-  82%  { transform: rotate(80deg) translateY(9px); }
+  14%  { transform: rotate(-12deg) translateY(-3px); }
+  48%  { transform: rotate(-86deg) translateY(11px); }
+  66%  { transform: rotate(-68deg) translateY(4px); }
+  82%  { transform: rotate(-80deg) translateY(9px); }
   100% { transform: rotate(-76deg) translateY(7px); }
 }
 .paper-scatter {
@@ -428,9 +428,9 @@
   .desk-trash {
     --sc: 1;
     --ball: 20px;
-    --tx1: -44px; --ty1: -38px;
-    --tx2: -28px; --ty2: -62px;
-    --tx3: -12px; --ty3: -34px;
+    --tx1: -58px; --ty1: -86px;
+    --tx2: -32px; --ty2: -106px;
+    --tx3: -8px;  --ty3: -74px;
     left: calc(var(--group-left) + var(--shelf-w) + 96px);
     top: 156px;
     width: 46px;
