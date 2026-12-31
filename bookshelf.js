@@ -55,21 +55,44 @@
 (() => {
   const bin = document.querySelector('.desk-trash');
   if (!bin) return;
+  const sofa = document.querySelector('.desk-sofa');
   let scattered = false;
   let timer = 0;
+  let sofaTimer = 0;
   const settle = () => {
     bin.classList.remove('is-toppling');
     window.clearTimeout(timer);
   };
+  const settleSofa = () => {
+    sofa.classList.remove('is-dodging');
+    window.clearTimeout(sofaTimer);
+  };
   bin.addEventListener('animationend', event => {
     if (event.target === bin.querySelector('.trash-img') && event.animationName === 'trash-topple') settle();
   });
+  if (sofa) {
+    sofa.addEventListener('animationend', event => {
+      if (event.target === sofa.querySelector('img') && event.animationName === 'sofa-dodge') settleSofa();
+    });
+  }
   bin.addEventListener('click', () => {
     scattered = !scattered;
     bin.classList.toggle('is-scattered', scattered);
     bin.classList.toggle('is-returning', !scattered);
     bin.setAttribute('aria-pressed', String(scattered));
     bin.setAttribute('aria-label', scattered ? '点击垃圾桶，扶起来并收回纸团' : '点击垃圾桶，向左倒出三团纸');
+    if (sofa) {
+      sofa.classList.toggle('is-tucked', scattered);
+      if (scattered) {
+        sofa.classList.remove('is-dodging');
+        void sofa.offsetWidth;
+        sofa.classList.add('is-dodging');
+        window.clearTimeout(sofaTimer);
+        sofaTimer = window.setTimeout(settleSofa, 480);
+      } else {
+        settleSofa();
+      }
+    }
     if (scattered) {
       bin.classList.remove('is-toppling');
       void bin.offsetWidth;
