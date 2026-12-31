@@ -38,7 +38,7 @@
         <section><h3>双账号数据表现</h3><div class="camel-time"><div><small>账号 A 平均观看时长</small><strong>25 秒</strong></div><div><small>账号 B 本次对比平均观看时长</small><strong>13 秒</strong></div></div><p>A 约为 B 的 1.92 倍。账号 A 的后台记录还显示整体封面点击率 7.2%、一篇笔记点击率 8.2%、首页推荐占比 69%、视频完播率 3.6%。</p></section>
         <section><h3>内容表现差异</h3><div class="camel-compare"><p><b>人设与视觉</b>A 的 IP 和封面较统一；B 混合真人、插画和界面，值得进一步统一视觉规范。</p><p><b>选题与节奏</b>A 的入口较丰富；B 的专业信息较集中。13 秒观看时长提示需要继续检查开头与术语密度。</p></div></section>
         <section><h3>后续优化建议</h3><div class="camel-compare"><p><b>账号 A</b>保留卡通 IP，优化视频开头，让技术热点连接具体业务场景；分别观察留存和有效咨询。</p><p><b>账号 B</b>统一封面，用业务问题切入，减少开头术语堆叠，借行业案例解释方法论。</p></div></section>
-        <section><h3>我的工作与个人贡献</h3><p>参与选题、竞品分析、脚本和图文视频制作；用 Excel 整理两个账号的曝光、观看及互动数据，跟进评论和私信。两个月累计承接 4 位有效商业客户线索，并协助后续对接。</p></section>
+        <section><h3>我的工作与个人贡献</h3><p>参与选题、竞品分析、脚本和图文视频制作；用 Excel 整理两个账号的曝光、观看及互动数据，跟进评论和私信。1个月承接 4 位有效商业客户线索，并协助后续对接。</p></section>
       </div>
     </div>`;
   caseEl.insertBefore(story, caseEl.querySelector('.title-row'));
