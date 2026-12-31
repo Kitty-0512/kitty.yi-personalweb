@@ -314,6 +314,7 @@
 .desk-surface {
   --sofa-w: clamp(112px, 12.5vw, 168px);
   --bin-w: clamp(66px, 7.4vw, 96px);
+  --sofa-dodge: -32px;
 }
 .desk-sofa {
   position: absolute;
@@ -329,12 +330,14 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(0 10px 10px rgba(120,96,60,.12));
+  transition: transform .12s cubic-bezier(.2,.9,.3,1);
 }
+.desk-sofa.is-tucked img { transform: translateX(var(--sofa-dodge)) rotate(-2deg); }
 .desk-trash {
   --sc: 1;
-  --tx1: -34px;  --ty1: 96px;  --rot1: -42deg;
-  --tx2: -62px;  --ty2: 114px; --rot2: 26deg;
-  --tx3: -90px;  --ty3: 92px;  --rot3: 64deg;
+  --tx1: -70px;  --ty1: -110px; --rot1: -42deg;
+  --tx2: -35px;  --ty2: -145px; --rot2: 26deg;
+  --tx3: 5px;    --ty3: -95px;  --rot3: 64deg;
   --ball: 34px;
   position: absolute;
   z-index: 1;
@@ -353,13 +356,13 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(0 10px 10px rgba(60,60,70,.14));
-  transform-origin: 28% 88%;
+  transform-origin: 72% 88%;
   transition: transform .52s cubic-bezier(.25,.9,.3,1), filter .3s ease;
 }
 .desk-trash:hover .trash-img { filter: drop-shadow(0 14px 14px rgba(60,60,70,.2)); }
 .desk-trash:focus-visible { outline: 2px solid #8da954; outline-offset: 6px; border-radius: 12px; }
 .desk-trash.is-scattered .trash-img {
-  transform: rotate(-76deg) translateY(7px);
+  transform: rotate(76deg) translateY(7px);
   filter: drop-shadow(0 5px 7px rgba(60,60,70,.16));
 }
 .desk-trash.is-toppling .trash-img { animation: trash-topple .76s cubic-bezier(.26,.85,.32,1) both; }
@@ -369,7 +372,7 @@
   48%  { transform: rotate(86deg) translateY(11px); }
   66%  { transform: rotate(68deg) translateY(4px); }
   82%  { transform: rotate(80deg) translateY(9px); }
-  100% { transform: rotate(-76deg) translateY(7px); }
+  100% { transform: rotate(76deg) translateY(7px); }
 }
 .paper-scatter {
   position: absolute;
@@ -389,9 +392,9 @@
   transform: translate(0, 0) scale(.35);
   filter: drop-shadow(0 4px 3px rgba(90,84,96,.18));
 }
-.ball-1 { --tx: var(--tx1); --ty: var(--ty1); --rot: var(--rot1); --delay: 160ms; }
-.ball-2 { --tx: var(--tx2); --ty: var(--ty2); --rot: var(--rot2); --delay: 240ms; }
-.ball-3 { --tx: var(--tx3); --ty: var(--ty3); --rot: var(--rot3); --delay: 320ms; }
+.ball-1 { --tx: var(--tx1); --ty: var(--ty1); --rot: var(--rot1); --delay: 90ms; }
+.ball-2 { --tx: var(--tx2); --ty: var(--ty2); --rot: var(--rot2); --delay: 160ms; }
+.ball-3 { --tx: var(--tx3); --ty: var(--ty3); --rot: var(--rot3); --delay: 230ms; }
 .desk-trash.is-scattered .scatter-ball {
   animation: paper-toss .68s cubic-bezier(.2,.78,.32,1) var(--delay) both;
 }
@@ -399,15 +402,14 @@
   animation: paper-back .44s ease-in both;
 }
 @keyframes paper-toss {
-  0%   { opacity: 0; transform: translate(0, calc(-6px * var(--sc))) scale(.3) rotate(0deg); }
-  22%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc) * .2), calc((var(--ty) * var(--sc) * .1) - 16px * var(--sc))) scale(1.02) rotate(calc(var(--rot) * .2)); }
-  62%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
-  78%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc((var(--ty) - 9px) * var(--sc))) scale(1) rotate(calc(var(--rot) + 8deg)); }
+  0%   { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0deg); }
+  30%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc) * .6), calc(var(--ty) * var(--sc) * .65 - 14px * var(--sc))) scale(1.08) rotate(calc(var(--rot) * .5)); }
+  72%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc) - 8px * var(--sc))) scale(1) rotate(var(--rot)); }
   100% { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
 }
 @keyframes paper-back {
   0%   { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
-  100% { opacity: 0; transform: translate(0, calc(-6px * var(--sc))) scale(.3) rotate(0deg); }
+  100% { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0deg); }
 }
 /* On desktop the toys step aside when the case folders spring open. */
 .desk-surface.is-shelf-open .desk-sofa,
@@ -418,16 +420,17 @@
 }
 @media (max-width: 760px) {
   .desk-sofa {
+    --sofa-dodge: -8px;
     left: calc(var(--group-left) + var(--shelf-w) + 10px);
     top: 150px;
     width: 68px;
   }
   .desk-trash {
-    --sc: .45;
-    --ball: 18px;
-    --tx1: -10px; --ty1: 58px;
-    --tx2: -20px; --ty2: 70px;
-    --tx3: -30px; --ty3: 56px;
+    --sc: 1;
+    --ball: 20px;
+    --tx1: -34px; --ty1: -38px;
+    --tx2: -14px; --ty2: -62px;
+    --tx3: 8px;   --ty3: -34px;
     left: calc(var(--group-left) + var(--shelf-w) + 96px);
     top: 156px;
     width: 46px;
