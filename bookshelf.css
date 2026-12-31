@@ -335,10 +335,10 @@
 .desk-sofa.is-tucked img { transform: translateX(var(--sofa-dodge)) rotate(-2deg); }
 .desk-trash {
   --sc: 1;
-  --tx1: -130px; --ty1: -190px; --rot1: -42deg;
-  --tx2: -70px;  --ty2: -230px; --rot2: 26deg;
-  --tx3: -15px;  --ty3: -165px; --rot3: 64deg;
-  --ball: 34px;
+  --tx1: -42px; --ty1: 8px;  --rot1: -42deg;
+  --tx2: -48px; --ty2: 50px; --rot2: 26deg;
+  --tx3: -44px; --ty3: 90px; --rot3: 64deg;
+  --ball: 28px;
   position: absolute;
   z-index: 1;
   left: calc(6% + var(--shelf-w) + 2.6vw + var(--sofa-w) + 5.5vw);
@@ -376,8 +376,8 @@
 }
 .paper-scatter {
   position: absolute;
-  left: 50%;
-  top: 6%;
+  left: var(--paper-left, -40px);
+  top: var(--paper-top, 64%);
   width: 0;
   height: 0;
   pointer-events: none;
@@ -403,8 +403,8 @@
 }
 @keyframes paper-toss {
   0%   { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0deg); }
-  30%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc) * .6), calc(var(--ty) * var(--sc) * .65 - 14px * var(--sc))) scale(1.08) rotate(calc(var(--rot) * .5)); }
-  72%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc) - 8px * var(--sc))) scale(1) rotate(var(--rot)); }
+  30%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc) * .55), calc(var(--ty) * var(--sc) * .45 - 10px * var(--sc))) scale(1.06) rotate(calc(var(--rot) * .5)); }
+  72%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc) - 5px * var(--sc))) scale(1) rotate(var(--rot)); }
   100% { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
 }
 @keyframes paper-back {
@@ -426,11 +426,13 @@
     width: 68px;
   }
   .desk-trash {
+    --paper-left: -14px;
+    --paper-top: 60%;
     --sc: 1;
     --ball: 20px;
-    --tx1: -58px; --ty1: -86px;
-    --tx2: -32px; --ty2: -106px;
-    --tx3: -8px;  --ty3: -74px;
+    --tx1: -26px; --ty1: 50px;
+    --tx2: -6px;  --ty2: 66px;
+    --tx3: -42px; --ty3: 72px;
     left: calc(var(--group-left) + var(--shelf-w) + 96px);
     top: 156px;
     width: 46px;
