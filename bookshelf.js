@@ -54,6 +54,7 @@
 
 (() => {
   const bin = document.querySelector('.desk-trash');
+  const sofa = document.querySelector('.desk-sofa');
   if (!bin) return;
   let scattered = false;
   let timer = 0;
@@ -70,6 +71,7 @@
     bin.classList.toggle('is-returning', !scattered);
     bin.setAttribute('aria-pressed', String(scattered));
     bin.setAttribute('aria-label', scattered ? '点击垃圾桶，扶起来并收回纸团' : '点击垃圾桶，向左倒出三团纸');
+    if (sofa) sofa.classList.toggle('is-tucked', scattered);
     if (scattered) {
       bin.classList.remove('is-toppling');
       void bin.offsetWidth;
