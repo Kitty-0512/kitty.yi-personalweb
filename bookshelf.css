@@ -335,14 +335,14 @@
 .desk-sofa.is-tucked img { transform: translateX(var(--sofa-dodge)) rotate(-2deg); }
 .desk-trash {
   --sc: 1;
-  --tx1: -42px; --ty1: 8px;  --rot1: -42deg;
-  --tx2: -48px; --ty2: 50px; --rot2: 26deg;
-  --tx3: -44px; --ty3: 90px; --rot3: 64deg;
+  --tx1: -40px;  --ty1: 37px; --rot1: -42deg;
+  --tx2: -82px;  --ty2: 35px; --rot2: 26deg;
+  --tx3: -115px; --ty3: 39px; --rot3: 64deg;
   --ball: 28px;
   position: absolute;
   z-index: 1;
-  left: calc(6% + var(--shelf-w) + 2.6vw + var(--sofa-w) + 5.5vw);
-  top: 232px;
+  left: calc(6% + var(--shelf-w) + 2.6vw + var(--sofa-w) + 10.5vw);
+  top: 283px;
   width: var(--bin-w);
   padding: 0;
   border: 0;
@@ -362,22 +362,22 @@
 .desk-trash:hover .trash-img { filter: drop-shadow(0 14px 14px rgba(60,60,70,.2)); }
 .desk-trash:focus-visible { outline: 2px solid #8da954; outline-offset: 6px; border-radius: 12px; }
 .desk-trash.is-scattered .trash-img {
-  transform: rotate(-76deg) translateY(7px);
+  transform: rotate(-88deg) translateY(2px);
   filter: drop-shadow(0 5px 7px rgba(60,60,70,.16));
 }
 .desk-trash.is-toppling .trash-img { animation: trash-topple .76s cubic-bezier(.26,.85,.32,1) both; }
 @keyframes trash-topple {
   0%   { transform: rotate(0deg) translateY(0); }
-  14%  { transform: rotate(-12deg) translateY(-3px); }
-  48%  { transform: rotate(-86deg) translateY(11px); }
-  66%  { transform: rotate(-68deg) translateY(4px); }
-  82%  { transform: rotate(-80deg) translateY(9px); }
-  100% { transform: rotate(-76deg) translateY(7px); }
+  14%  { transform: rotate(-14deg) translateY(-3px); }
+  48%  { transform: rotate(-94deg) translateY(6px); }
+  66%  { transform: rotate(-80deg) translateY(1px); }
+  82%  { transform: rotate(-91deg) translateY(4px); }
+  100% { transform: rotate(-88deg) translateY(2px); }
 }
 .paper-scatter {
   position: absolute;
-  left: var(--paper-left, -40px);
-  top: var(--paper-top, 64%);
+  left: var(--paper-left, -46px);
+  top: var(--paper-top, 63%);
   width: 0;
   height: 0;
   pointer-events: none;
@@ -426,15 +426,15 @@
     width: 68px;
   }
   .desk-trash {
-    --paper-left: -14px;
-    --paper-top: 60%;
+    --paper-left: -22px;
+    --paper-top: 64%;
     --sc: 1;
     --ball: 20px;
-    --tx1: -26px; --ty1: 50px;
-    --tx2: -6px;  --ty2: 66px;
-    --tx3: -42px; --ty3: 72px;
-    left: calc(var(--group-left) + var(--shelf-w) + 96px);
-    top: 156px;
+    --tx1: -6px;  --ty1: 40px;
+    --tx2: -36px; --ty2: 40px;
+    --tx3: -66px; --ty3: 40px;
+    left: calc(var(--group-left) + var(--shelf-w) + 110px);
+    top: 165px;
     width: 46px;
   }
   .desk-surface.is-shelf-open .desk-sofa,
