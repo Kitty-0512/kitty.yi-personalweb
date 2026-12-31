@@ -73,3 +73,32 @@
     shake();
   });
 })();
+
+(() => {
+  const sofa = document.querySelector('.desk-sofa');
+  if (!sofa) return;
+  let toppled = false;
+  let timer = 0;
+  const settle = () => {
+    sofa.classList.remove('is-falling');
+    window.clearTimeout(timer);
+  };
+  sofa.addEventListener('animationend', event => {
+    if (event.target === sofa.querySelector('img') && event.animationName === 'sofa-fall') settle();
+  });
+  sofa.addEventListener('click', () => {
+    toppled = !toppled;
+    sofa.classList.toggle('is-toppled', toppled);
+    sofa.setAttribute('aria-pressed', String(toppled));
+    sofa.setAttribute('aria-label', toppled ? '点击把沙发扶起来' : '点击让沙发向靠背方向摔倒');
+    if (toppled) {
+      sofa.classList.remove('is-falling');
+      void sofa.offsetWidth;
+      sofa.classList.add('is-falling');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 800);
+    } else {
+      settle();
+    }
+  });
+})();
