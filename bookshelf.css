@@ -314,7 +314,6 @@
 .desk-surface {
   --sofa-w: clamp(112px, 12.5vw, 168px);
   --bin-w: clamp(66px, 7.4vw, 96px);
-  --sofa-dodge: -32px;
 }
 .desk-sofa {
   position: absolute;
@@ -330,16 +329,6 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(0 10px 10px rgba(120,96,60,.12));
-  transition: transform .42s cubic-bezier(.22,.85,.3,1);
-}
-.desk-sofa.is-tucked img { transform: translateX(var(--sofa-dodge)) rotate(-2deg); }
-.desk-sofa.is-dodging img { animation: sofa-dodge .38s cubic-bezier(.2,.9,.3,1) both; }
-@keyframes sofa-dodge {
-  0%   { transform: translateX(0) rotate(0deg); }
-  16%  { transform: translateX(3px) rotate(1.2deg); }
-  58%  { transform: translateX(calc(var(--sofa-dodge) * 1.12)) rotate(-3deg); }
-  78%  { transform: translateX(calc(var(--sofa-dodge) * .85)) rotate(-1deg); }
-  100% { transform: translateX(var(--sofa-dodge)) rotate(-2deg); }
 }
 .desk-trash {
   --sc: 1;
@@ -429,7 +418,6 @@
 }
 @media (max-width: 760px) {
   .desk-sofa {
-    --sofa-dodge: -8px;
     left: calc(var(--group-left) + var(--shelf-w) + 10px);
     top: 150px;
     width: 68px;
@@ -454,6 +442,5 @@
 @media (prefers-reduced-motion: reduce) {
   .desk-trash.is-toppling .trash-img,
   .desk-trash.is-scattered .scatter-ball,
-  .desk-trash.is-returning .scatter-ball,
-  .desk-sofa.is-dodging img { animation-duration: .01ms; }
+  .desk-trash.is-returning .scatter-ball { animation-duration: .01ms; }
 }
