@@ -417,16 +417,20 @@
   pointer-events: none;
 }
 @media (max-width: 760px) {
-  .desk-sofa { left: calc(var(--pad) + 4px); top: 206px; width: 86px; }
+  .desk-sofa {
+    left: calc(var(--group-left) + var(--shelf-w) + 10px);
+    top: 150px;
+    width: 68px;
+  }
   .desk-trash {
-    --sc: .55;
-    --ball: 22px;
-    --tx1: -18px; --ty1: 74px;
-    --tx2: -34px; --ty2: 86px;
-    --tx3: -50px; --ty3: 70px;
-    left: calc(var(--pad) + 128px);
-    top: 208px;
-    width: 56px;
+    --sc: .45;
+    --ball: 18px;
+    --tx1: -10px; --ty1: 58px;
+    --tx2: -20px; --ty2: 70px;
+    --tx3: -30px; --ty3: 56px;
+    left: calc(var(--group-left) + var(--shelf-w) + 96px);
+    top: 156px;
+    width: 46px;
   }
   .desk-surface.is-shelf-open .desk-sofa,
   .desk-surface.is-shelf-open .desk-trash {
