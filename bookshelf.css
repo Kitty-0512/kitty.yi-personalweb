@@ -354,9 +354,9 @@
 }
 .desk-trash {
   --sc: 1;
-  --tx1: -52px; --ty1: 116px; --rot1: -42deg;
-  --tx2: 6px;   --ty2: 136px; --rot2: 26deg;
-  --tx3: 56px;  --ty3: 112px; --rot3: 64deg;
+  --tx1: 62px;  --ty1: 92px;  --rot1: -42deg;
+  --tx2: 98px;  --ty2: 108px; --rot2: 26deg;
+  --tx3: 132px; --ty3: 88px;  --rot3: 64deg;
   --ball: 34px;
   position: absolute;
   z-index: 1;
@@ -375,17 +375,23 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(0 10px 10px rgba(60,60,70,.14));
-  transform-origin: 50% 78%;
+  transform-origin: 72% 88%;
+  transition: transform .52s cubic-bezier(.25,.9,.3,1), filter .3s ease;
 }
 .desk-trash:hover .trash-img { filter: drop-shadow(0 14px 14px rgba(60,60,70,.2)); }
 .desk-trash:focus-visible { outline: 2px solid #8da954; outline-offset: 6px; border-radius: 12px; }
-.desk-trash.is-shaking .trash-img { animation: trash-tip .5s cubic-bezier(.3,.9,.35,1); }
-@keyframes trash-tip {
+.desk-trash.is-scattered .trash-img {
+  transform: rotate(76deg) translateY(7px);
+  filter: drop-shadow(0 5px 7px rgba(60,60,70,.16));
+}
+.desk-trash.is-toppling .trash-img { animation: trash-topple .76s cubic-bezier(.26,.85,.32,1) both; }
+@keyframes trash-topple {
   0%   { transform: rotate(0deg) translateY(0); }
-  18%  { transform: rotate(-9deg) translateY(1px); }
-  42%  { transform: rotate(11deg) translateY(-2px); }
-  68%  { transform: rotate(-5deg) translateY(0); }
-  100% { transform: rotate(0deg) translateY(0); }
+  12%  { transform: rotate(-8deg) translateY(-4px); }
+  48%  { transform: rotate(86deg) translateY(11px); }
+  66%  { transform: rotate(68deg) translateY(4px); }
+  82%  { transform: rotate(80deg) translateY(9px); }
+  100% { transform: rotate(76deg) translateY(7px); }
 }
 .paper-scatter {
   position: absolute;
@@ -405,18 +411,18 @@
   transform: translate(0, 0) scale(.35);
   filter: drop-shadow(0 4px 3px rgba(90,84,96,.18));
 }
-.ball-1 { --tx: var(--tx1); --ty: var(--ty1); --rot: var(--rot1); --delay: 0ms; }
-.ball-2 { --tx: var(--tx2); --ty: var(--ty2); --rot: var(--rot2); --delay: 70ms; }
-.ball-3 { --tx: var(--tx3); --ty: var(--ty3); --rot: var(--rot3); --delay: 140ms; }
+.ball-1 { --tx: var(--tx1); --ty: var(--ty1); --rot: var(--rot1); --delay: 160ms; }
+.ball-2 { --tx: var(--tx2); --ty: var(--ty2); --rot: var(--rot2); --delay: 240ms; }
+.ball-3 { --tx: var(--tx3); --ty: var(--ty3); --rot: var(--rot3); --delay: 320ms; }
 .desk-trash.is-scattered .scatter-ball {
-  animation: paper-toss .76s cubic-bezier(.2,.78,.32,1) var(--delay) both;
+  animation: paper-toss .68s cubic-bezier(.2,.78,.32,1) var(--delay) both;
 }
 .desk-trash.is-returning .scatter-ball {
   animation: paper-back .44s ease-in both;
 }
 @keyframes paper-toss {
   0%   { opacity: 0; transform: translate(0, calc(-6px * var(--sc))) scale(.3) rotate(0deg); }
-  22%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc) * .45), calc((var(--ty) * var(--sc) * .2) - 28px * var(--sc))) scale(1.02) rotate(calc(var(--rot) * .35)); }
+  22%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc) * .2), calc((var(--ty) * var(--sc) * .1) - 16px * var(--sc))) scale(1.02) rotate(calc(var(--rot) * .2)); }
   62%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
   78%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc((var(--ty) - 9px) * var(--sc))) scale(1) rotate(calc(var(--rot) + 8deg)); }
   100% { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
@@ -449,7 +455,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .desk-trash.is-shaking .trash-img,
+  .desk-trash.is-toppling .trash-img,
   .desk-trash.is-scattered .scatter-ball,
   .desk-trash.is-returning .scatter-ball,
   .desk-sofa.is-falling img { animation-duration: .01ms; }

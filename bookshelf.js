@@ -57,20 +57,28 @@
   if (!bin) return;
   let scattered = false;
   let timer = 0;
-  const shake = () => {
-    bin.classList.remove('is-shaking');
-    void bin.offsetWidth;
-    bin.classList.add('is-shaking');
+  const settle = () => {
+    bin.classList.remove('is-toppling');
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => bin.classList.remove('is-shaking'), 520);
   };
+  bin.addEventListener('animationend', event => {
+    if (event.target === bin.querySelector('.trash-img') && event.animationName === 'trash-topple') settle();
+  });
   bin.addEventListener('click', () => {
     scattered = !scattered;
     bin.classList.toggle('is-scattered', scattered);
     bin.classList.toggle('is-returning', !scattered);
     bin.setAttribute('aria-pressed', String(scattered));
-    bin.setAttribute('aria-label', scattered ? '点击垃圾桶，把纸团收回去' : '点击垃圾桶，让纸团散落在地上');
-    shake();
+    bin.setAttribute('aria-label', scattered ? '点击垃圾桶，扶起来并收回纸团' : '点击垃圾桶，侧躺倒出三团纸');
+    if (scattered) {
+      bin.classList.remove('is-toppling');
+      void bin.offsetWidth;
+      bin.classList.add('is-toppling');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 860);
+    } else {
+      settle();
+    }
   });
 })();
 
