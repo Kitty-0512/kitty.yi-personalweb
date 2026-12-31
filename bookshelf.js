@@ -51,3 +51,25 @@
   if (mobile.addEventListener) mobile.addEventListener('change', syncLayout);
   else mobile.addListener(syncLayout);
 })();
+
+(() => {
+  const bin = document.querySelector('.desk-trash');
+  if (!bin) return;
+  let scattered = false;
+  let timer = 0;
+  const shake = () => {
+    bin.classList.remove('is-shaking');
+    void bin.offsetWidth;
+    bin.classList.add('is-shaking');
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => bin.classList.remove('is-shaking'), 520);
+  };
+  bin.addEventListener('click', () => {
+    scattered = !scattered;
+    bin.classList.toggle('is-scattered', scattered);
+    bin.classList.toggle('is-returning', !scattered);
+    bin.setAttribute('aria-pressed', String(scattered));
+    bin.setAttribute('aria-label', scattered ? '点击垃圾桶，把纸团收回去' : '点击垃圾桶，让纸团散落在地上');
+    shake();
+  });
+})();

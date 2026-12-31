@@ -309,3 +309,125 @@
 
 /* Footer case links are parked for now; keep the markup for later. */
 .footer-links[hidden] { display: none !important; }
+
+/* 5. Desk toys: pale ginger sofa + dark grey trash bin with clickable paper balls. */
+.desk-surface {
+  --sofa-w: clamp(112px, 12.5vw, 168px);
+  --bin-w: clamp(66px, 7.4vw, 96px);
+}
+.desk-sofa {
+  position: absolute;
+  z-index: 1;
+  left: calc(6% + var(--shelf-w) + 2.6vw);
+  top: 224px;
+  width: var(--sofa-w);
+  pointer-events: none;
+  transition: opacity .28s ease, transform .28s cubic-bezier(.22,.85,.3,1);
+}
+.desk-sofa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 10px rgba(120,96,60,.12));
+}
+.desk-trash {
+  --sc: 1;
+  --tx1: -52px; --ty1: 116px; --rot1: -42deg;
+  --tx2: 6px;   --ty2: 136px; --rot2: 26deg;
+  --tx3: 56px;  --ty3: 112px; --rot3: 64deg;
+  --ball: 34px;
+  position: absolute;
+  z-index: 1;
+  left: calc(6% + var(--shelf-w) + 2.6vw + var(--sofa-w) + 5.5vw);
+  top: 232px;
+  width: var(--bin-w);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  overflow: visible;
+  transition: opacity .28s ease, transform .28s cubic-bezier(.22,.85,.3,1);
+}
+.desk-trash .trash-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 10px rgba(60,60,70,.14));
+  transform-origin: 50% 78%;
+}
+.desk-trash:hover .trash-img { filter: drop-shadow(0 14px 14px rgba(60,60,70,.2)); }
+.desk-trash:focus-visible { outline: 2px solid #8da954; outline-offset: 6px; border-radius: 12px; }
+.desk-trash.is-shaking .trash-img { animation: trash-tip .5s cubic-bezier(.3,.9,.35,1); }
+@keyframes trash-tip {
+  0%   { transform: rotate(0deg) translateY(0); }
+  18%  { transform: rotate(-9deg) translateY(1px); }
+  42%  { transform: rotate(11deg) translateY(-2px); }
+  68%  { transform: rotate(-5deg) translateY(0); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+.paper-scatter {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.scatter-ball {
+  position: absolute;
+  left: calc(var(--ball) / -2);
+  top: calc(var(--ball) / -2);
+  width: var(--ball);
+  height: var(--ball);
+  opacity: 0;
+  transform: translate(0, 0) scale(.35);
+  filter: drop-shadow(0 4px 3px rgba(90,84,96,.18));
+}
+.ball-1 { --tx: var(--tx1); --ty: var(--ty1); --rot: var(--rot1); --delay: 0ms; }
+.ball-2 { --tx: var(--tx2); --ty: var(--ty2); --rot: var(--rot2); --delay: 70ms; }
+.ball-3 { --tx: var(--tx3); --ty: var(--ty3); --rot: var(--rot3); --delay: 140ms; }
+.desk-trash.is-scattered .scatter-ball {
+  animation: paper-toss .76s cubic-bezier(.2,.78,.32,1) var(--delay) both;
+}
+.desk-trash.is-returning .scatter-ball {
+  animation: paper-back .44s ease-in both;
+}
+@keyframes paper-toss {
+  0%   { opacity: 0; transform: translate(0, calc(-6px * var(--sc))) scale(.3) rotate(0deg); }
+  22%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc) * .45), calc((var(--ty) * var(--sc) * .2) - 28px * var(--sc))) scale(1.02) rotate(calc(var(--rot) * .35)); }
+  62%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
+  78%  { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc((var(--ty) - 9px) * var(--sc))) scale(1) rotate(calc(var(--rot) + 8deg)); }
+  100% { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
+}
+@keyframes paper-back {
+  0%   { opacity: 1; transform: translate(calc(var(--tx) * var(--sc)), calc(var(--ty) * var(--sc))) scale(1) rotate(var(--rot)); }
+  100% { opacity: 0; transform: translate(0, calc(-6px * var(--sc))) scale(.3) rotate(0deg); }
+}
+/* On desktop the toys step aside when the case folders spring open. */
+.desk-surface.is-shelf-open .desk-sofa,
+.desk-surface.is-shelf-open .desk-trash {
+  opacity: 0;
+  transform: translateY(16px) scale(.94);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .desk-sofa { left: calc(var(--pad) + 4px); top: 206px; width: 86px; }
+  .desk-trash {
+    --sc: .55;
+    --ball: 22px;
+    left: calc(var(--pad) + 104px);
+    top: 208px;
+    width: 56px;
+  }
+  .desk-surface.is-shelf-open .desk-sofa,
+  .desk-surface.is-shelf-open .desk-trash {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-trash.is-shaking .trash-img,
+  .desk-trash.is-scattered .scatter-ball,
+  .desk-trash.is-returning .scatter-ball { animation-duration: .01ms; }
+}
