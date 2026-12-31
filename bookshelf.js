@@ -70,7 +70,7 @@
     bin.classList.toggle('is-scattered', scattered);
     bin.classList.toggle('is-returning', !scattered);
     bin.setAttribute('aria-pressed', String(scattered));
-    bin.setAttribute('aria-label', scattered ? '点击垃圾桶，扶起来并收回纸团' : '点击垃圾桶，倾倒并弹出三团纸');
+    bin.setAttribute('aria-label', scattered ? '点击垃圾桶，扶起来并收回纸团' : '点击垃圾桶，向左倒出三团纸');
     if (sofa) sofa.classList.toggle('is-tucked', scattered);
     if (scattered) {
       bin.classList.remove('is-toppling');
